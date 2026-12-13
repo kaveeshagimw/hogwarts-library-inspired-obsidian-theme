@@ -1,0 +1,99 @@
+# Hogwarts Library
+
+A dark, old-world look for [Obsidian](https://obsidian.md) — dark oak, aged parchment, antique gold and candlelight. It is built to feel like the private notebook of a Hogwarts professor rather than a fan poster: the magic is in the materials, not in the mascots.
+
+![Hogwarts Library](./images/gallery-reading.png)
+
+<details>
+<summary>More screenshots</summary>
+
+**Callouts and tables**
+
+![Callouts and tables](./images/gallery-callouts.png)
+
+**Code, checklists and headings**
+
+![Code and checklists](./images/gallery-code.png)
+
+</details>
+
+## What it looks like
+
+- **Parchment on oak.** Warm, low-contrast text on deep brown, tuned for long reading sessions at night.
+- **Antique gold accents.** Links, headings, the active file and the active tab all carry a gilt edge, so your place in the vault is always findable.
+- **Book typography.** A Garamond-class serif for reading and the interface, with old-style figures and small caps where a printed book would use them.
+- **Callouts as textbook excerpts.** Each callout kind gets a hue drawn from the palette — moss, bronze, burgundy, iron-gall blue — instead of a set of bright defaults.
+- **House colours, used sparingly.** Burgundy, sage, bronze and blue appear as accents on callouts, canvas cards and the graph, never as wallpaper.
+- Styled throughout: file explorer, tabs, the command palette, tables, code blocks, checkboxes, tags, search, properties, graph view and canvas.
+
+Currently **dark mode only**. A light "aged parchment" scheme is planned; see [Roadmap](#roadmap).
+
+## Install
+
+### From Obsidian (once published)
+
+Settings → **Appearance** → **Themes: Browse** → search for *Hogwarts Library* → **Install and use**.
+
+### Manually
+
+1. Download `theme.css` and `manifest.json` from the [latest release](../../releases/latest).
+2. Put them in a folder named exactly `Hogwarts Library` inside your vault:
+
+   ```
+   YourVault/.obsidian/themes/Hogwarts Library/
+   ├── manifest.json
+   └── theme.css
+   ```
+
+   The folder name must match the `name` in `manifest.json` exactly.
+3. Restart Obsidian, then choose the theme under Settings → **Appearance** → **Themes**.
+4. Make sure **Base color scheme** is set to *Dark*.
+
+## Fonts
+
+The theme asks for a Garamond-class serif and falls back through faces that ship with Windows and macOS, so it looks right with nothing installed. It loads nothing from the network.
+
+For the intended look, install [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) (free, open licence) and, if you like a tidier monospace, [Iosevka](https://typeof.net/Iosevka/). The theme picks them up automatically once they are installed on your system.
+
+## Customising it
+
+Every colour in the theme is derived from one palette block at the top of `theme.css`. To retune the whole thing, override those few variables in a [CSS snippet](https://help.obsidian.md/snippets) rather than editing the theme:
+
+```css
+/* Cooler, more Slytherin */
+.theme-dark {
+  --hl-gold: #9aa88a;
+  --hl-gold-bright: #b8c4a6;
+  --hl-oak: #1f2a24;
+}
+```
+
+The theme avoids `!important`, so your snippets will always win.
+
+Useful handles:
+
+| Variable | Controls |
+| --- | --- |
+| `--hl-gold`, `--hl-gold-bright` | the accent, used for links, headings, active states |
+| `--hl-ink`, `--hl-oak`, `--hl-midnight` | the reading surface, panelling and shadow |
+| `--hl-parchment` | body text |
+| `--hl-burgundy`, `--hl-sage`, `--hl-bronze` | the house accents on callouts and canvas |
+| `--file-line-width` | how wide a line of text runs |
+| `--hl-font-book`, `--hl-font-ui`, `--hl-font-mono` | the three font stacks |
+
+## Roadmap
+
+- [ ] Light mode — aged parchment, iron-gall ink, the same gold
+- [ ] A screenshot and a short gallery in the README
+- [ ] Mobile pass
+- [ ] Compatibility pass over Dataview, Tasks, Kanban, Excalidraw and Calendar
+- [ ] Optional bundled fonts, embedded as data URLs
+- [ ] Settings via Style Settings
+
+## Contributing
+
+Issues and pull requests are welcome — especially screenshots of the theme misbehaving with a plugin, which is the most useful bug report there is. Please say which Obsidian version and platform you are on.
+
+## Licence
+
+[MIT](./LICENSE). Not affiliated with, endorsed by, or connected to Warner Bros., J. K. Rowling, or the Harry Potter rights holders. The name describes the mood; no trademarked assets, logos, crests or artwork are included.
