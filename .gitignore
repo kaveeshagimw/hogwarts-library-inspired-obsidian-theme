@@ -12,3 +12,6 @@ test-vault/
 
 # Node, if tooling is added later
 node_modules/
+
+# Local instructions for Claude Code; not part of the theme.
+CLAUDE.md
