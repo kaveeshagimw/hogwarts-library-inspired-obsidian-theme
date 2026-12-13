@@ -62,11 +62,27 @@ try {
     }
     else {
         Write-Host "`nVersion: $OldVersion -> $Version" -ForegroundColor Cyan
-        $Manifest.version = $Version
-        # Keep two-space indentation, and end with a newline.
-        ($Manifest | ConvertTo-Json -Depth 10) -replace "`r`n", "`n" |
-            Set-Content $ManifestPath -NoNewline -Encoding utf8
-        Add-Content $ManifestPath "`n" -NoNewline -Encoding utf8
+
+        # Rewrite the version in place rather than round-tripping through
+        # ConvertTo-Json, which reformats the file. The bytes are written
+        # directly: Set-Content -Encoding utf8 adds a BOM on Windows
+        # PowerShell 5.1, and a BOM breaks the JSON parsers that read this
+        # file, both in CI and in Obsidian itself.
+        $Text = [System.IO.File]::ReadAllText($ManifestPath)
+        $Text = [regex]::Replace(
+            $Text,
+            '("version"\s*:\s*")[^"]*(")',
+            "`${1}$Version`${2}",
+            1)
+        $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
+        [System.IO.File]::WriteAllText($ManifestPath, $Text, $Utf8NoBom)
+
+        # Confirm it still parses, and that the version really changed.
+        $Check = Get-Content $ManifestPath -Raw | ConvertFrom-Json
+        if ($Check.version -ne $Version) {
+            throw "Failed to set the version in manifest.json; it still reads '$($Check.version)'."
+        }
+
         git add manifest.json
         git commit -q -m "Release $Version"
     }
