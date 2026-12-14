@@ -9,6 +9,19 @@ All notable changes to this theme are documented here. The format follows
 - Mobile pass
 - Plugin compatibility pass
 
+## [1.1.1] - 2026-12-14
+
+### Fixed
+
+- Light mode code blocks. The plate was barely distinguishable from the page,
+  and comments and punctuation sat at 2.61:1 against it, below the readable
+  threshold. The plate now takes the panelling colour, and the syntax hues on
+  it are deepened: every one meets AA.
+
+### Added
+
+- Light mode screenshots in the README gallery.
+
 ## [1.1.0] - 2026-12-13
 
 ### Added

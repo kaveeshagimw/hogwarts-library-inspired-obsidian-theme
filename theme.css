@@ -632,7 +632,14 @@ body {
 }
 
 .theme-light {
-  --code-background: color-mix(in oklch, var(--hl-oak) 60%, var(--hl-oak-deep));
+  /* Deeper than the panelling, so the plate reads as pasted onto the page
+     rather than dissolving into it. */
+  --code-background: var(--hl-oak);
+
+  /* Keyword and tag are the two syntax colours that sit closest to the
+     plate, so on paper they take a deeper cut of the same hue. */
+  --code-keyword: color-mix(in oklch, var(--hl-bronze) 80%, var(--hl-parchment));
+  --code-tag:     var(--hl-gold-bright);
 
   /* Body code is read at length, so on paper it takes the full ink rather
      than the dimmed tone that works against a dark ground. */
@@ -641,6 +648,11 @@ body {
   --code-function: var(--hl-gold-pale);
   --code-property: var(--hl-sage);
   --code-string:   var(--hl-sage);
+
+  /* The faint tone is legible on the page but not on the darker plate, so
+     comments and punctuation take the dimmed ink instead. */
+  --code-comment:     var(--hl-parchment-dim);
+  --code-punctuation: var(--hl-parchment-dim);
 }
 
 /* Inline code: a small gilt-edged chip. */

@@ -15,3 +15,6 @@ node_modules/
 
 # Local instructions for Claude Code; not part of the theme.
 CLAUDE.md
+
+# Raw captures; the gallery uses the renamed copies.
+images/Screenshot *.png

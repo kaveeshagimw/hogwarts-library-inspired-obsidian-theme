@@ -4,16 +4,26 @@ A dark, old-world look for [Obsidian](https://obsidian.md) — dark oak, aged pa
 
 ![Hogwarts Library](./images/gallery-reading.png)
 
+![Hogwarts Library in light mode](./images/gallery-light-reading.png)
+
 <details>
 <summary>More screenshots</summary>
 
-**Callouts and tables**
+**Dark — callouts and tables**
 
 ![Callouts and tables](./images/gallery-callouts.png)
 
-**Code, checklists and headings**
+**Dark — code, checklists and headings**
 
 ![Code and checklists](./images/gallery-code.png)
+
+**Light — callouts and tables**
+
+![Callouts and tables in light mode](./images/gallery-light-callouts.png)
+
+**Light — tables, checklists and code**
+
+![Code and checklists in light mode](./images/gallery-light-code.png)
 
 </details>
 
