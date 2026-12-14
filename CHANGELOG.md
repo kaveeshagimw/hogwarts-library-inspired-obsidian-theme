@@ -6,9 +6,25 @@ All notable changes to this theme are documented here. The format follows
 
 ## [Unreleased]
 
-- Light mode
 - Mobile pass
 - Plugin compatibility pass
+
+## [1.1.0] - 2026-12-13
+
+### Added
+
+- **Light mode.** Aged paper, iron-gall ink, the same antique gold darkened to
+  hold against a light ground, and the house accents deepened to match.
+
+### Changed
+
+- The colour mapping is now shared between the two schemes rather than written
+  twice: both are expressed against the same palette names, so a rule that does
+  not depend on the ground serves both.
+- Raised burgundy and iron-gall blue in dark mode. Both were too dark to read
+  against the page as callout titles, at 2.21:1 and 2.51:1; they now pass AA.
+- Shadows are built from a dedicated `--hl-shadow` rather than the darkest
+  palette entry, which on paper is the page itself and cast no shadow at all.
 
 ## [1.0.0] - 2026-12-13
 

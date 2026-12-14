@@ -1,5 +1,8 @@
 # Working on Hogwarts Library
 
+For the full workflow, including releases and troubleshooting, see
+[docs/maintenance.md](./docs/maintenance.md).
+
 ## Local setup
 
 Link the repo into a vault so edits show up live:

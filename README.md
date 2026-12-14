@@ -26,7 +26,10 @@ A dark, old-world look for [Obsidian](https://obsidian.md) — dark oak, aged pa
 - **House colours, used sparingly.** Burgundy, sage, bronze and blue appear as accents on callouts, canvas cards and the graph, never as wallpaper.
 - Styled throughout: file explorer, tabs, the command palette, tables, code blocks, checkboxes, tags, search, properties, graph view and canvas.
 
-Currently **dark mode only**. A light "aged parchment" scheme is planned; see [Roadmap](#roadmap).
+Supports both **dark** and **light** modes. Dark reads as candlelight on dark
+oak; light as daylight on aged paper, with the same antique gold and the same
+house accents deepened to hold against the page. Both schemes meet WCAG AA for
+body text.
 
 ## Install
 
@@ -47,7 +50,7 @@ Settings → **Appearance** → **Themes: Browse** → search for *Hogwarts Libr
 
    The folder name must match the `name` in `manifest.json` exactly.
 3. Restart Obsidian, then choose the theme under Settings → **Appearance** → **Themes**.
-4. Make sure **Base color scheme** is set to *Dark*.
+4. Set **Base color scheme** to *Dark* or *Light*; both are supported.
 
 ## Fonts
 
@@ -83,8 +86,8 @@ Useful handles:
 
 ## Roadmap
 
-- [ ] Light mode — aged parchment, iron-gall ink, the same gold
-- [ ] A screenshot and a short gallery in the README
+- [x] Light mode — aged parchment, iron-gall ink, the same gold
+- [x] A screenshot and a short gallery in the README
 - [ ] Mobile pass
 - [ ] Compatibility pass over Dataview, Tasks, Kanban, Excalidraw and Calendar
 - [ ] Optional bundled fonts, embedded as data URLs
@@ -93,6 +96,12 @@ Useful handles:
 ## Contributing
 
 Issues and pull requests are welcome — especially screenshots of the theme misbehaving with a plugin, which is the most useful bug report there is. Please say which Obsidian version and platform you are on.
+
+## Maintaining it
+
+If you are working on this theme, [docs/maintenance.md](./docs/maintenance.md)
+covers the whole workflow: git setup, making changes, cutting a release,
+publishing to the community directory, and what to do when something breaks.
 
 ## Licence
 

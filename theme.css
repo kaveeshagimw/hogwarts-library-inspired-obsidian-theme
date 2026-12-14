@@ -34,6 +34,12 @@
    01. PALETTE
    Raw ink pots. Everything downstream refers to these, so retuning the
    theme means editing this block and nothing else.
+
+   The two schemes share one set of names, and each name keeps its meaning:
+   --hl-ink is always the reading surface, --hl-parchment always the text on
+   it, --hl-oak always the panelling a shade off the page. Dark mode reads as
+   candlelight on dark oak; light mode as daylight on aged paper. Because the
+   names hold their sense, nearly every rule below section 02 serves both.
    ========================================================================== */
 
 .theme-dark {
@@ -58,52 +64,86 @@
   --hl-brass:           #9d824f;
 
   /* Accents drawn from the house colours, used sparingly */
-  --hl-burgundy:        #7a3f44;  /* Gryffindor velvet */
+  --hl-burgundy:        #a8686c;  /* Gryffindor velvet */
   --hl-burgundy-light:  #a35b5f;
   --hl-sage:            #6f7a62;  /* Slytherin, muted into moss */
   --hl-sage-light:      #8c9779;
   --hl-bronze:          #9c6b43;  /* Ravenclaw */
-  --hl-ink-blue:        #4a5a6e;  /* iron-gall ink */
+  --hl-ink-blue:        #7f93ab;  /* iron-gall ink */
   --hl-plum:            #6b4a5e;
   --hl-teal:            #4f6b66;
+
+  /* What a shadow is made of. In candlelight that is the deepest shade. */
+  --hl-shadow:          var(--hl-midnight);
+}
+
+.theme-light {
+  /* Paper and shadow. The page is warm, never white: this is aged stock
+     under a reading lamp, not a sheet of office paper. */
+  --hl-midnight:        #efe6d2;  /* the recessed ground, sidebars */
+  --hl-ink:             #f7f0df;  /* main reading surface */
+  --hl-oak-deep:        #eae0c9;
+  --hl-oak:             #e2d7bd;  /* panelling, a shade off the page */
+  --hl-oak-light:       #d3c5a5;
+  --hl-oak-lighter:     #c2b291;
+
+  /* Ink. Iron-gall browns rather than black, so the text sits on the paper
+     instead of being punched through it. */
+  --hl-parchment:       #38302a;  /* primary text */
+  --hl-parchment-dim:   #6a5d4e;
+  --hl-parchment-faint: #938572;
+
+  /* Metals. Darkened from the dark-mode golds: the same metal, but seen by
+     daylight against paper, where a pale gold would simply vanish. */
+  --hl-gold:            #7d6230;  /* the signature accent */
+  --hl-gold-bright:     #6f5626;  /* "bright" means more emphatic, so darker */
+  --hl-gold-pale:       #5c4720;  /* the strongest, for text on parchment */
+  --hl-gold-deep:       #a98f5d;  /* "deep" means receding, so lighter */
+  --hl-brass:           #7d6433;
+
+  /* House accents, deepened to hold their own against a light ground. */
+  --hl-burgundy:        #7b3b40;
+  --hl-burgundy-light:  #96474d;
+  --hl-sage:            #566047;
+  --hl-sage-light:      #6b7657;
+  --hl-bronze:          #8a5a2c;
+  --hl-ink-blue:        #3b4c60;
+  --hl-plum:            #5e3f52;
+  --hl-teal:            #3f5955;
+
+  /* In daylight the page itself cannot cast a shadow, so shadows are made
+     from ink instead. */
+  --hl-shadow:          #4a4034;
 }
 
 
 /* ==========================================================================
-   02. DARK COLOUR SCHEME
+   02. COLOUR SCHEMES
    Obsidian's own variables, mapped onto the palette above.
+
+   The mapping is shared: both schemes are written against the same palette
+   names, so this block states each relationship once. Only the values that
+   genuinely differ between daylight and candlelight are split out below.
    ========================================================================== */
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   /* --- Base ramp ------------------------------------------------------- */
   --color-base-00: var(--hl-ink);
   --color-base-05: var(--hl-oak-deep);
   --color-base-10: var(--hl-oak);
   --color-base-20: var(--hl-oak-light);
   --color-base-25: var(--hl-oak-lighter);
-  --color-base-30: #4a4033;
-  --color-base-35: #574b3b;
-  --color-base-40: #665843;
   --color-base-50: var(--hl-parchment-faint);
   --color-base-60: var(--hl-parchment-dim);
-  --color-base-70: #c9b894;
   --color-base-100: var(--hl-parchment);
-
-  /* --- Accent ---------------------------------------------------------- */
-  /* Antique gold, expressed in HSL so Obsidian can derive its own tints. */
-  --accent-h: 38;
-  --accent-s: 31%;
-  --accent-l: 55%;
 
   /* --- Extended colours ------------------------------------------------ */
   /* Desaturated so no single hue shouts over the parchment. */
-  --color-red:    #a85a52;
   --color-orange: var(--hl-bronze);
   --color-yellow: var(--hl-gold);
   --color-green:  var(--hl-sage-light);
   --color-cyan:   var(--hl-teal);
-  --color-blue:   #5d7490;
-  --color-purple: #7d5a70;
   --color-pink:   var(--hl-burgundy-light);
 
   /* --- Surfaces -------------------------------------------------------- */
@@ -118,9 +158,6 @@
   --background-modifier-border-hover:  var(--hl-oak-lighter);
   --background-modifier-border-focus:  var(--hl-gold-deep);
   --background-modifier-form-field:    var(--hl-oak-deep);
-  --background-modifier-error:         #5e2b28;
-  --background-modifier-error-hover:   #713330;
-  --background-modifier-success:       #3b4a33;
   --background-modifier-message:       var(--hl-oak);
 
   /* --- Interactive ----------------------------------------------------- */
@@ -134,15 +171,11 @@
   --text-muted:  var(--hl-parchment-dim);
   --text-faint:  var(--hl-parchment-faint);
 
-  --text-on-accent:          var(--hl-midnight);
-  --text-on-accent-inverted: var(--hl-parchment);
-
   --text-accent:       var(--hl-gold);
   --text-accent-hover: var(--hl-gold-bright);
 
   --text-success: var(--hl-sage-light);
   --text-warning: var(--hl-bronze);
-  --text-error:   #c0706a;
 
   --text-selection:    color-mix(in oklch, var(--hl-gold) 22%, transparent);
   --text-highlight-bg: color-mix(in oklch, var(--hl-gold) 28%, transparent);
@@ -152,6 +185,67 @@
   /* --- Mono ------------------------------------------------------------ */
   --mono-0:   #000000;
   --mono-100: #ffffff;
+}
+
+
+/* --- Candlelight ------------------------------------------------------- */
+
+.theme-dark {
+  /* Mid-ramp steps, which are not simple palette entries. */
+  --color-base-30: #4a4033;
+  --color-base-35: #574b3b;
+  --color-base-40: #665843;
+  --color-base-70: #c9b894;
+
+  /* Antique gold, in HSL so Obsidian can derive its own tints. */
+  --accent-h: 38;
+  --accent-s: 31%;
+  --accent-l: 55%;
+
+  --color-red:    #a85a52;
+  --color-blue:   #5d7490;
+  --color-purple: #7d5a70;
+
+  --background-modifier-error:       #5e2b28;
+  --background-modifier-error-hover: #713330;
+  --background-modifier-success:     #3b4a33;
+
+  --text-error: #c0706a;
+
+  /* On a dark ground, accent fills take the darkest ink. */
+  --text-on-accent:          var(--hl-midnight);
+  --text-on-accent-inverted: var(--hl-parchment);
+}
+
+
+/* --- Daylight ---------------------------------------------------------- */
+
+.theme-light {
+  /* The ramp runs the other way: 30 to 40 step down from the page toward
+     the ink, rather than up out of the shadow. */
+  --color-base-30: #c4b291;
+  --color-base-35: #a4906f;
+  --color-base-40: #8d7a5c;
+  --color-base-70: #4e4339;
+
+  /* The same hue, darkened and a little stronger so it holds against paper. */
+  --accent-h: 38;
+  --accent-s: 45%;
+  --accent-l: 37%;
+
+  --color-red:    #9c4a43;
+  --color-blue:   #44607f;
+  --color-purple: #6b4a60;
+
+  --background-modifier-error:       #e9cfc9;
+  --background-modifier-error-hover: #dfbdb6;
+  --background-modifier-success:     #d2dcc4;
+
+  --text-error: #8f3c35;
+
+  /* On a light ground, accent fills take the page colour back. */
+  --text-on-accent:          var(--hl-ink);
+  --text-on-accent-inverted: var(--hl-parchment);
 }
 
 
@@ -187,7 +281,8 @@ body {
   --heading-spacing: 2.2rem;
 }
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --bold-color:   var(--hl-gold-pale);
   --italic-color: var(--hl-parchment);
   --heading-formatting: var(--hl-oak-lighter);
@@ -233,7 +328,8 @@ body {
   --divider-width-hover: 3px;
 }
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --divider-color: var(--hl-oak-light);
   --divider-color-hover: var(--hl-gold-deep);
 }
@@ -242,6 +338,12 @@ body {
    on a desk. */
 .theme-dark .workspace-leaf.mod-active .view-content {
   box-shadow: inset 0 0 90px 0 color-mix(in oklch, var(--hl-midnight) 55%, transparent);
+}
+
+/* On paper the same inset reads as grime rather than depth, so daylight gets
+   a far shallower edge. */
+.theme-light .workspace-leaf.mod-active .view-content {
+  box-shadow: inset 0 0 60px 0 color-mix(in oklch, var(--hl-oak-light) 22%, transparent);
 }
 
 
@@ -282,7 +384,8 @@ body {
   --h6-style: italic;
 }
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --h1-color: var(--hl-gold-bright);
   --h2-color: var(--hl-gold);
   --h3-color: var(--hl-brass);
@@ -348,12 +451,13 @@ body {
   --link-unresolved-decoration-style: dashed;
 }
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --link-color:       var(--hl-gold);
   --link-color-hover: var(--hl-gold-bright);
 
   --link-external-color:       var(--hl-bronze);
-  --link-external-color-hover: #bd8657;
+  --link-external-color-hover: color-mix(in oklch, var(--hl-bronze) 75%, var(--hl-parchment));
 
   --link-unresolved-color: var(--hl-parchment-faint);
   --link-unresolved-decoration-color: color-mix(in oklch, var(--hl-burgundy-light) 55%, transparent);
@@ -390,7 +494,8 @@ body {
   --blockquote-font-style: italic;
 }
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --blockquote-border-color: var(--hl-gold-deep);
   --blockquote-color: var(--hl-parchment-dim);
   --blockquote-background-color: color-mix(in oklch, var(--hl-oak) 55%, transparent);
@@ -437,7 +542,8 @@ body {
   --callout-content-padding: 0;
 }
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --callout-default:   var(--hl-ink-blue);
   --callout-info:      var(--hl-ink-blue);
   --callout-summary:   var(--hl-teal);
@@ -447,7 +553,7 @@ body {
   --callout-todo:      var(--hl-brass);
   --callout-warning:   var(--hl-bronze);
   --callout-important: var(--hl-gold-bright);
-  --callout-fail:      #a85a52;
+  --callout-fail:      var(--color-red);
   --callout-error:     var(--hl-burgundy-light);
   --callout-bug:       var(--hl-burgundy);
   --callout-example:   var(--hl-plum);
@@ -503,9 +609,8 @@ body {
   --code-white-space: pre-wrap;
 }
 
-.theme-dark {
-  --code-background: var(--hl-midnight);
-
+.theme-dark,
+.theme-light {
   --code-normal:      var(--hl-parchment-dim);
   --code-comment:     var(--hl-parchment-faint);
   --code-function:    var(--hl-gold-bright);
@@ -517,6 +622,25 @@ body {
   --code-string:      var(--hl-sage-light);
   --code-tag:         var(--hl-gold);
   --code-value:       var(--hl-teal);
+}
+
+/* The plate has to sit off the page. In candlelight it recedes into shadow;
+   on paper it has to come forward toward the panelling instead, or it is
+   lost against the page. */
+.theme-dark {
+  --code-background: var(--hl-midnight);
+}
+
+.theme-light {
+  --code-background: color-mix(in oklch, var(--hl-oak) 60%, var(--hl-oak-deep));
+
+  /* Body code is read at length, so on paper it takes the full ink rather
+     than the dimmed tone that works against a dark ground. */
+  --code-normal:   var(--hl-parchment);
+  --code-operator: var(--hl-parchment);
+  --code-function: var(--hl-gold-pale);
+  --code-property: var(--hl-sage);
+  --code-string:   var(--hl-sage);
 }
 
 /* Inline code: a small gilt-edged chip. */
@@ -574,7 +698,8 @@ body {
   --table-column-max-width: 36rem;
 }
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --table-background: transparent;
   --table-border-color: var(--hl-oak-light);
 
@@ -615,7 +740,8 @@ body {
   --list-spacing: 0.1em;
 }
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --checkbox-color:              var(--hl-gold-deep);
   --checkbox-color-hover:        var(--hl-gold);
   --checkbox-border-color:       var(--hl-oak-lighter);
@@ -676,7 +802,8 @@ body {
   --nav-heading-weight-hover: var(--font-semibold);
 }
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --nav-item-color:             var(--hl-parchment-dim);
   --nav-item-color-hover:       var(--hl-parchment);
   --nav-item-color-active:      var(--hl-gold-bright);
@@ -717,7 +844,9 @@ body {
 
 /* Sidebars sit darker than the page, as shelves behind a desk. */
 .theme-dark .workspace-split.mod-left-split,
-.theme-dark .workspace-split.mod-right-split {
+.theme-dark .workspace-split.mod-right-split,
+.theme-light .workspace-split.mod-left-split,
+.theme-light .workspace-split.mod-right-split {
   --background-secondary: var(--hl-midnight);
 }
 
@@ -732,7 +861,8 @@ body {
 }
 
 /* The ribbon, in oak. */
-.theme-dark .workspace-ribbon {
+.theme-dark .workspace-ribbon,
+.theme-light .workspace-ribbon {
   --ribbon-background: var(--hl-midnight);
   --ribbon-background-collapsed: var(--hl-midnight);
   border-right-color: var(--hl-oak-light);
@@ -743,7 +873,8 @@ body {
 }
 
 /* Status bar, a brass footer rule. */
-.theme-dark .status-bar {
+.theme-dark .status-bar,
+.theme-light .status-bar {
   background-color: var(--hl-midnight);
   border-top: 1px solid var(--hl-oak-light);
   color: var(--hl-parchment-faint);
@@ -770,7 +901,8 @@ body {
   --titlebar-text-weight: var(--font-medium);
 }
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --tab-container-background: var(--hl-midnight);
   --tab-background-active:    var(--hl-ink);
   --tab-outline-color:        var(--hl-oak-light);
@@ -783,7 +915,7 @@ body {
   --tab-text-color-focused-highlighted:    var(--hl-gold);
   --tab-text-color-focused-active-current: var(--hl-gold-bright);
 
-  --tab-stacked-shadow: -6px 0 12px 0 color-mix(in oklch, var(--hl-midnight) 60%, transparent);
+  --tab-stacked-shadow: -6px 0 12px 0 color-mix(in oklch, var(--hl-shadow) 60%, transparent);
 
   --titlebar-background:         var(--hl-midnight);
   --titlebar-background-focused: var(--hl-midnight);
@@ -806,7 +938,8 @@ body {
    14. INPUTS, BUTTONS & MODALS
    ========================================================================== */
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --modal-background: var(--hl-oak-deep);
   --modal-border-color: var(--hl-oak-lighter);
   --prompt-border-color: var(--hl-oak-lighter);
@@ -845,7 +978,7 @@ select:focus,
 }
 
 button.mod-cta {
-  color: var(--hl-midnight);
+  color: var(--text-on-accent);
   font-weight: var(--font-semibold);
 }
 
@@ -853,7 +986,7 @@ button.mod-cta {
    catalogue drawer. */
 .prompt {
   border: 1px solid var(--hl-oak-lighter);
-  box-shadow: 0 14px 40px 0 color-mix(in oklch, var(--hl-midnight) 75%, transparent);
+  box-shadow: 0 14px 40px 0 color-mix(in oklch, var(--hl-shadow) 45%, transparent);
 }
 
 .prompt-input {
@@ -891,7 +1024,8 @@ button.mod-cta {
    Only rendered on Windows and Linux. Kept nearly invisible until used.
    ========================================================================== */
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --scrollbar-bg: transparent;
   --scrollbar-thumb-bg: color-mix(in oklch, var(--hl-gold) 16%, transparent);
   --scrollbar-active-thumb-bg: color-mix(in oklch, var(--hl-gold) 38%, transparent);
@@ -904,7 +1038,8 @@ button.mod-cta {
    constellation chart rather than a network diagram.
    ========================================================================== */
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --graph-text:            var(--hl-parchment-dim);
   --graph-line:            color-mix(in oklch, var(--hl-gold) 22%, transparent);
   --graph-node:            var(--hl-gold);
@@ -915,7 +1050,9 @@ button.mod-cta {
 }
 
 .theme-dark .workspace-leaf-content[data-type="graph"] .view-content,
-.theme-dark .workspace-leaf-content[data-type="localgraph"] .view-content {
+.theme-dark .workspace-leaf-content[data-type="localgraph"] .view-content,
+.theme-light .workspace-leaf-content[data-type="graph"] .view-content,
+.theme-light .workspace-leaf-content[data-type="localgraph"] .view-content {
   background-color: var(--hl-midnight);
 }
 
@@ -932,7 +1069,8 @@ button.mod-cta {
    A dark parchment desk, with card colours taken from the palette.
    ========================================================================== */
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --canvas-background: var(--hl-midnight);
   --canvas-dot-pattern: color-mix(in oklch, var(--hl-gold) 11%, transparent);
   --canvas-card-label-color: var(--hl-parchment-faint);
@@ -960,7 +1098,8 @@ button.mod-cta {
    Warm brown selection, gilt matches.
    ========================================================================== */
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --search-result-background: var(--hl-oak-deep);
 }
 
@@ -1009,7 +1148,8 @@ body {
   --tag-decoration-hover: none;
 }
 
-.theme-dark {
+.theme-dark,
+.theme-light {
   --tag-color: var(--hl-brass);
   --tag-color-hover: var(--hl-gold-bright);
   --tag-background: color-mix(in oklch, var(--hl-gold) 10%, transparent);
@@ -1061,7 +1201,7 @@ a.tag {
 /* Images sit on the page like tipped-in plates. */
 .markdown-rendered img:not(.emoji) {
   border-radius: var(--radius-s);
-  box-shadow: 0 2px 14px 0 color-mix(in oklch, var(--hl-midnight) 60%, transparent);
+  box-shadow: 0 2px 14px 0 color-mix(in oklch, var(--hl-shadow) 35%, transparent);
 }
 
 /* Highlighted text, as though drawn over in gold leaf. */
@@ -1072,12 +1212,14 @@ a.tag {
 }
 
 /* The active line, lit faintly as by a candle at your elbow. */
-.theme-dark .markdown-source-view.mod-cm6 .cm-active.cm-line {
+.theme-dark .markdown-source-view.mod-cm6 .cm-active.cm-line,
+.theme-light .markdown-source-view.mod-cm6 .cm-active.cm-line {
   background-color: color-mix(in oklch, var(--hl-gold) 4%, transparent);
 }
 
 /* Selection across the app. */
-.theme-dark ::selection {
+.theme-dark ::selection,
+.theme-light ::selection {
   background-color: color-mix(in oklch, var(--hl-gold) 24%, transparent);
 }
 
