@@ -6,8 +6,30 @@ All notable changes to this theme are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A dressed **graph view**: the controls panel now reads as a brass
+  instrument, with its headings in spaced capitals, hairlines between its
+  groups, and colour-group swatches ringed in brass and set into a sunk row.
+- **Star chart graph**, an optional ornament that lays a faint night sky and
+  a scatter of specks over the graph, so the nodes read as a constellation.
+  Off by default, and included in **Illuminated**. Drawn in the stylesheet,
+  so nothing is downloaded; it takes no pointer events, so panning, zooming
+  and hovering are unaffected. Dropped on a phone and when printing.
+
+### Planned
+
 - Optional bundled fonts
 - More community plugins
+
+## [1.3.1] - 2026-12-22
+
+### Fixed
+
+- Used only the legacy `page-break-*` properties when printing. The newer
+  `break-after` / `break-inside` were reported by the directory's linter as
+  only partially supported; the pair beside them already did the same job,
+  so print behaviour is unchanged.
 
 ## [1.3.0] - 2026-12-22
 

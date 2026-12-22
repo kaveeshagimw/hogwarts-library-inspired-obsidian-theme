@@ -280,6 +280,13 @@ settings:
     default: false
 
   -
+    id: hl-star-chart
+    title: Star chart graph
+    description: "Lays a faint night sky behind the graph view, so the nodes read as a constellation. Drawn in the stylesheet, so nothing is downloaded."
+    type: class-toggle
+    default: false
+
+  -
     id: hl-colour
     title: Colour
     type: heading
@@ -1376,6 +1383,12 @@ button.mod-cta {
    16. GRAPH VIEW
    Gold nodes on a dark ground, joined by faint brass threads: a
    constellation chart rather than a network diagram.
+
+   The graph itself is drawn on a canvas by the renderer, so node shape and
+   stroke are out of CSS's reach; the eight variables below are the whole of
+   what Obsidian exposes. Everything after them dresses the furniture around
+   the canvas — the ground it sits on, the controls panel, the search field
+   and the colour-group rows — which is ordinary DOM.
    ========================================================================== */
 
 .theme-dark,
@@ -1387,8 +1400,11 @@ button.mod-cta {
   --graph-node-unresolved: color-mix(in oklch, var(--hl-parchment-faint) 55%, transparent);
   --graph-node-tag:        var(--hl-sage-light);
   --graph-node-attachment: var(--hl-bronze);
+
+  --graph-controls-width: 17em;
 }
 
+/* The ground. A plain dark field, so the gold reads as light on it. */
 .theme-dark .workspace-leaf-content[data-type="graph"] .view-content,
 .theme-dark .workspace-leaf-content[data-type="localgraph"] .view-content,
 .theme-light .workspace-leaf-content[data-type="graph"] .view-content,
@@ -1396,11 +1412,70 @@ button.mod-cta {
   background-color: var(--hl-midnight);
 }
 
-/* The graph controls, as a brass instrument panel. */
+/* --- The controls panel, as a brass instrument ---------------------------- */
+
 .graph-controls {
-  background-color: color-mix(in oklch, var(--hl-oak-deep) 92%, transparent);
+  background-color: color-mix(in oklch, var(--hl-oak-deep) 94%, transparent);
   border: 1px solid var(--hl-oak-light);
   border-radius: var(--radius-m);
+  box-shadow: 0 2px 10px color-mix(in oklch, var(--hl-shadow) 45%, transparent);
+}
+
+/* Section headings inside it: small, spaced capitals, as a labelled dial. */
+.graph-controls .graph-control-section > .tree-item-self,
+.graph-controls .tree-item-self {
+  color: var(--hl-accent);
+  font-family: var(--hl-font-ui);
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.graph-controls .tree-item-self:hover {
+  color: var(--hl-accent-bright);
+  background-color: color-mix(in oklch, var(--hl-accent) 8%, transparent);
+}
+
+/* A hairline between the panel's sections, rather than nothing at all. */
+.graph-controls .graph-control-section + .graph-control-section {
+  border-top: 1px solid color-mix(in oklch, var(--hl-oak-lighter) 55%, transparent);
+}
+
+/* Obsidian sets this at --font-ui-small; keep the size and warm the colour. */
+.graph-controls .setting-item-name {
+  color: var(--hl-parchment-dim);
+}
+
+/* The buttons pinned to the panel's top corner: reset, close, animate. */
+.graph-controls .graph-controls-button,
+.graph-controls .clickable-icon {
+  color: var(--hl-parchment-faint);
+}
+
+.graph-controls .graph-controls-button:hover,
+.graph-controls .clickable-icon:hover {
+  color: var(--hl-accent-bright);
+  background-color: color-mix(in oklch, var(--hl-accent) 12%, transparent);
+}
+
+/* Closed, the panel is just the open button; let it sit on the ground. */
+.graph-controls.is-close {
+  background-color: color-mix(in oklch, var(--hl-oak-deep) 80%, transparent);
+  border-color: var(--hl-oak-light);
+}
+
+/* --- Colour groups -------------------------------------------------------- */
+
+/* Each colour group is a search query beside a swatch. Ring the swatch in
+   brass, so a pale colour still has an edge against the panel. */
+.graph-color-group input[type="color"] {
+  border: 1px solid color-mix(in oklch, var(--hl-accent-brass) 60%, transparent);
+  border-radius: var(--radius-s);
+}
+
+.graph-controls input[type="text"]::placeholder {
+  color: var(--hl-parchment-faint);
 }
 
 
@@ -2517,6 +2592,64 @@ body.hl-ui-larger {
   display: none;
 }
 
+/* The star chart costs a full-screen repaint on every pan; not on a phone. */
+.is-mobile.hl-star-chart .workspace-leaf-content[data-type="graph"] .view-content::after,
+.is-mobile.hl-star-chart .workspace-leaf-content[data-type="localgraph"] .view-content::after,
+.is-mobile .hl-illuminated .workspace-leaf-content[data-type="graph"] .view-content::after,
+.is-mobile .hl-illuminated .workspace-leaf-content[data-type="localgraph"] .view-content::after {
+  display: none;
+}
+
+/* --- The graph as a star chart ------------------------------------------- */
+
+/* Lays a faint night sky over the graph: a vignette darkening to the edges
+   and a scatter of specks, so the nodes read as a constellation. Drawn
+   here, not downloaded.
+
+   It has to sit ABOVE the canvas. The renderer paints an opaque background
+   across the whole area, so anything behind it is simply not visible. Being
+   on top, it is kept faint and takes no pointer events, so every drag, zoom
+   and hover still reaches the canvas beneath it.
+
+   The overlay is attached to .view-content rather than the canvas, because
+   the canvas is replaced whenever the graph is rebuilt. .graph-controls is
+   positioned absolutely by Obsidian and is a sibling of the canvas, so it
+   is lifted above the sky below rather than fogged by it. */
+.hl-star-chart .workspace-leaf-content[data-type="graph"] .view-content,
+.hl-illuminated .workspace-leaf-content[data-type="graph"] .view-content,
+.hl-star-chart .workspace-leaf-content[data-type="localgraph"] .view-content,
+.hl-illuminated .workspace-leaf-content[data-type="localgraph"] .view-content {
+  position: relative;
+  isolation: isolate;
+}
+
+.hl-star-chart .workspace-leaf-content[data-type="graph"] .view-content::after,
+.hl-illuminated .workspace-leaf-content[data-type="graph"] .view-content::after,
+.hl-star-chart .workspace-leaf-content[data-type="localgraph"] .view-content::after,
+.hl-illuminated .workspace-leaf-content[data-type="localgraph"] .view-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 50% 50%,
+      transparent 40%,
+      color-mix(in oklch, var(--hl-shadow) 55%, transparent) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='%23f2e6c8'><circle cx='24' cy='38' r='1'/><circle cx='131' cy='17' r='0.7'/><circle cx='198' cy='74' r='1.1'/><circle cx='61' cy='112' r='0.8'/><circle cx='156' cy='143' r='0.9'/><circle cx='18' cy='181' r='0.7'/><circle cx='99' cy='205' r='1'/><circle cx='176' cy='196' r='0.7'/><circle cx='88' cy='63' r='0.6'/><circle cx='210' cy='129' r='0.8'/><circle cx='45' cy='225' r='0.6'/><circle cx='228' cy='32' r='0.9'/></g></svg>");
+  background-size: 100% 100%, 240px 240px;
+  background-repeat: no-repeat, repeat;
+  opacity: 0.6;
+}
+
+/* Obsidian positions the controls absolutely inside .view-content, so they
+   share a stacking context with the sky; lift them clear of it. */
+.hl-star-chart .graph-controls,
+.hl-illuminated .graph-controls {
+  z-index: 2;
+}
+
+
 @media print {
   .hl-callout-corners .callout::before,
   .hl-illuminated .callout::before,
@@ -2533,7 +2666,9 @@ body.hl-ui-larger {
   .hl-gilt-tables .markdown-rendered table::before,
   .hl-illuminated .markdown-rendered table::before,
   .hl-gilt-tables .markdown-rendered table::after,
-  .hl-illuminated .markdown-rendered table::after {
+  .hl-illuminated .markdown-rendered table::after,
+  .hl-star-chart .workspace-leaf-content[data-type="graph"] .view-content::after,
+  .hl-illuminated .workspace-leaf-content[data-type="graph"] .view-content::after {
     display: none;
   }
 
