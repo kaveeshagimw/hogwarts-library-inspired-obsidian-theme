@@ -85,6 +85,11 @@ plugin and the theme appears in its panel, where you can:
 - turn on the **flourishes**, which ship off: drop capitals, ornamental
   heading rules, wax-seal bullets, paper grain, candlelight on the active
   line, and gilded scrollbars;
+- turn on **Illumination**, a heavier layer of ornament — manuscript headings
+  in small capitals between rules, hairline brackets at callout corners, a
+  lozenge closing each blockquote, a ruled margin, aged page edges and gilt
+  table corners. One **Illuminated** switch turns on every ornament in the
+  theme at once, or choose them individually;
 - retune the **five core colours** the rest of the theme derives from, with
   separate values for dark and light.
 

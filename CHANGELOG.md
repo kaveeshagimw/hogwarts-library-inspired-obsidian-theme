@@ -9,6 +9,25 @@ All notable changes to this theme are documented here. The format follows
 - Optional bundled fonts
 - More community plugins
 
+## [1.3.0] - 2026-12-22
+
+### Added
+
+- **Illumination**, a heavier layer of ornament, all of it off by default:
+  manuscript headings set in small capitals between two rules, hairline
+  brackets at the corners of a callout, a lozenge closing a blockquote, a
+  ruled margin down the page, aged page edges, and gilt table corners.
+- An **Illuminated** switch that turns on every ornament in the theme at once.
+- A **Larger interface text** switch.
+
+### Changed
+
+- Interface text keeps Obsidian's own sizes and carries more weight instead.
+  A serif turns thin at the sizes an interface uses, but enlarging the file
+  tree makes it sprawl down the sidebar.
+- Ornament is dropped on a phone, where the column is too narrow to carry it,
+  and when printing.
+
 ## [1.2.0] - 2026-12-22
 
 ### Added

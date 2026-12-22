@@ -34,6 +34,8 @@
      25. Mobile
      26. Print
      27. Interface legibility
+     28. Illumination
+     29. Ornament on small screens and on paper
 
    Sections 21 to 23 are optional and driven by the Style Settings plugin;
    the block below declares them. Without that plugin the theme behaves as
@@ -211,6 +213,69 @@ settings:
     id: hl-gilded-scrollbars
     title: Gilded scrollbars
     description: "Shows the scrollbar in gold rather than keeping it nearly invisible."
+    type: class-toggle
+    default: false
+
+  -
+    id: hl-illumination
+    title: Illumination
+    type: heading
+    level: 2
+    collapsed: true
+
+  -
+    id: hl-illumination-info
+    title: ""
+    type: info-text
+    markdown: true
+    description: "Heavier ornament, in the manner of an illuminated manuscript. **Illuminated** below turns on everything in this section at once; the switches under it are there if you would rather choose. All of it is dropped when printing."
+
+  -
+    id: hl-illuminated
+    title: Illuminated
+    description: "Turns on every ornament in this section together."
+    type: class-toggle
+    default: false
+
+  -
+    id: hl-manuscript-headings
+    title: Manuscript headings
+    description: "Sets H1 in small capitals between two rules, as a title page does."
+    type: class-toggle
+    default: false
+
+  -
+    id: hl-callout-corners
+    title: Ornamental callout corners
+    description: "Draws hairline brackets at the corners of a callout, in the manner of a boxed passage in a textbook."
+    type: class-toggle
+    default: false
+
+  -
+    id: hl-quote-ornament
+    title: Blockquote ornaments
+    description: "Marks the end of a blockquote with a small lozenge, as a printed passage is closed."
+    type: class-toggle
+    default: false
+
+  -
+    id: hl-ruled-margin
+    title: Ruled margin
+    description: "Draws a faint vertical rule down the left of the page, as ruled paper carries."
+    type: class-toggle
+    default: false
+
+  -
+    id: hl-page-edge
+    title: Aged page edges
+    description: "Darkens the outer edges of the page a little, as old paper does where it has been handled."
+    type: class-toggle
+    default: false
+
+  -
+    id: hl-gilt-tables
+    title: Gilt table corners
+    description: "Marks the corners of a table with short gold rules."
     type: class-toggle
     default: false
 
@@ -1649,6 +1714,9 @@ body.theme-light.hl-house-hufflepuff {
 
 .hl-drop-caps .markdown-preview-view
   > .markdown-preview-sizer
+  > p:first-of-type:first-child::first-letter,
+.hl-illuminated .markdown-preview-view
+  > .markdown-preview-sizer
   > p:first-of-type:first-child::first-letter {
   float: left;
   font-family: var(--hl-font-display);
@@ -1664,11 +1732,13 @@ body.theme-light.hl-house-hufflepuff {
 /* A diamond centred on the rule beneath H1, in the manner of a printers'
    ornament. The rule itself is already there; this adds the lozenge. */
 
-.hl-ornament-rules .markdown-rendered h1 {
+.hl-ornament-rules .markdown-rendered h1,
+.hl-illuminated .markdown-rendered h1 {
   position: relative;
 }
 
-.hl-ornament-rules .markdown-rendered h1::after {
+.hl-ornament-rules .markdown-rendered h1::after,
+.hl-illuminated .markdown-rendered h1::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -1684,16 +1754,19 @@ body.theme-light.hl-house-hufflepuff {
 /* A small seal in place of the usual disc. Drawn with a radial gradient, so
    nothing is fetched and it scales with the text. */
 
-.hl-seal-bullets .markdown-rendered ul > li::marker {
+.hl-seal-bullets .markdown-rendered ul > li::marker,
+.hl-illuminated .markdown-rendered ul > li::marker {
   content: "";
 }
 
-.hl-seal-bullets .markdown-rendered ul > li {
+.hl-seal-bullets .markdown-rendered ul > li,
+.hl-illuminated .markdown-rendered ul > li {
   position: relative;
   list-style: none;
 }
 
-.hl-seal-bullets .markdown-rendered ul > li::before {
+.hl-seal-bullets .markdown-rendered ul > li::before,
+.hl-illuminated .markdown-rendered ul > li::before {
   content: "";
   position: absolute;
   left: -1.1em;
@@ -1716,12 +1789,16 @@ body.theme-light.hl-house-hufflepuff {
    costs nothing to ship. It sits behind the text and takes no clicks. */
 
 .hl-paper-grain .markdown-source-view,
-.hl-paper-grain .markdown-preview-view {
+.hl-paper-grain .markdown-preview-view,
+.hl-illuminated .markdown-source-view,
+.hl-illuminated .markdown-preview-view {
   position: relative;
 }
 
 .hl-paper-grain .markdown-source-view::before,
-.hl-paper-grain .markdown-preview-view::before {
+.hl-paper-grain .markdown-preview-view::before,
+.hl-illuminated .markdown-source-view::before,
+.hl-illuminated .markdown-preview-view::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1734,7 +1811,9 @@ body.theme-light.hl-house-hufflepuff {
 
 /* Keep the text above the grain. */
 .hl-paper-grain .markdown-preview-sizer,
-.hl-paper-grain .cm-editor {
+.hl-paper-grain .cm-editor,
+.hl-illuminated .markdown-preview-sizer,
+.hl-illuminated .cm-editor {
   position: relative;
   z-index: 1;
 }
@@ -2206,4 +2285,260 @@ body.hl-ui-larger {
 .menu-item-title {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ==========================================================================
+   28. ILLUMINATION
+   Heavier ornament, after the manner of an illuminated manuscript. Every
+   rule here answers to its own switch or to .hl-illuminated, which turns the
+   lot on at once.
+
+   All of it is decorative: each piece is drawn with a pseudo-element, takes
+   no pointer events, and is dropped when printing (section 26) and on a
+   phone where it would crowd the column.
+   ========================================================================== */
+
+/* --- Manuscript headings ------------------------------------------------ */
+/* H1 set in small capitals between two rules, as a title page carries. The
+   rule from section 05 is replaced rather than added to. */
+
+.hl-manuscript-headings .markdown-rendered h1,
+.hl-illuminated .markdown-rendered h1 {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  text-align: center;
+  border-bottom: none;
+  padding-bottom: 0.5em;
+  padding-top: 0.35em;
+  border-top: 1px solid color-mix(in oklch, var(--hl-accent) 30%, transparent);
+  position: relative;
+}
+
+/* Under the manuscript heading the diamond would sit on a rule that is no
+   longer there, so it is dropped: the flanking rules are ornament enough. */
+.hl-manuscript-headings .markdown-rendered h1::after,
+.hl-illuminated.hl-manuscript-headings .markdown-rendered h1::after {
+  display: none;
+}
+
+.hl-manuscript-headings .markdown-rendered h1::before,
+.hl-illuminated .markdown-rendered h1::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in oklch, var(--hl-accent) 42%, transparent) 15%,
+    color-mix(in oklch, var(--hl-accent) 42%, transparent) 85%,
+    transparent
+  );
+}
+
+/* --- Ornamental callout corners ----------------------------------------- */
+/* Hairline brackets at the corners, in the manner of a boxed passage in a
+   printed textbook. Drawn with two pseudo-elements, each carrying two
+   borders, so four corners cost nothing but a pair of empty boxes. */
+
+.hl-callout-corners .callout,
+.hl-illuminated .callout {
+  position: relative;
+}
+
+.hl-callout-corners .callout::before,
+.hl-illuminated .callout::before,
+.hl-callout-corners .callout::after,
+.hl-illuminated .callout::after {
+  content: "";
+  position: absolute;
+  width: 0.7em;
+  height: 0.7em;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.hl-callout-corners .callout::before,
+.hl-illuminated .callout::before {
+  top: 4px;
+  left: 4px;
+  border-top: 1px solid var(--callout-color);
+  border-left: 1px solid var(--callout-color);
+}
+
+.hl-callout-corners .callout::after,
+.hl-illuminated .callout::after {
+  bottom: 4px;
+  right: 4px;
+  border-bottom: 1px solid var(--callout-color);
+  border-right: 1px solid var(--callout-color);
+}
+
+/* --- Blockquote ornament -------------------------------------------------- */
+/* A small lozenge closing the passage, as a printed quotation is finished. */
+
+.hl-quote-ornament .markdown-rendered blockquote::after,
+.hl-illuminated .markdown-rendered blockquote::after {
+  content: "";
+  position: absolute;
+  right: 0.7em;
+  bottom: 0.55em;
+  width: 0.34em;
+  height: 0.34em;
+  transform: rotate(45deg);
+  background-color: var(--hl-accent);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* --- Ruled margin --------------------------------------------------------- */
+/* A faint vertical rule down the left of the measure, as ruled paper carries.
+   It is placed against the text column, not the window, so it travels with
+   the line width. */
+
+.hl-ruled-margin .markdown-preview-sizer,
+.hl-illuminated .markdown-preview-sizer,
+.hl-ruled-margin .cm-contentContainer,
+.hl-illuminated .cm-contentContainer {
+  position: relative;
+}
+
+.hl-ruled-margin .markdown-preview-sizer::before,
+.hl-illuminated .markdown-preview-sizer::before,
+.hl-ruled-margin .cm-contentContainer::before,
+.hl-illuminated .cm-contentContainer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1.4em;
+  width: 1px;
+  background-color: color-mix(in oklch, var(--hl-burgundy) 26%, transparent);
+  pointer-events: none;
+}
+
+/* --- Aged page edges ------------------------------------------------------ */
+/* The outer edges darkened a little, as old paper does where it is handled.
+   Kept very light: this is the ornament most likely to look like dirt. */
+
+.hl-page-edge .markdown-preview-view,
+.hl-illuminated .markdown-preview-view,
+.hl-page-edge .markdown-source-view,
+.hl-illuminated .markdown-source-view {
+  position: relative;
+}
+
+.hl-page-edge .markdown-preview-view::after,
+.hl-illuminated .markdown-preview-view::after,
+.hl-page-edge .markdown-source-view::after,
+.hl-illuminated .markdown-source-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 58%,
+    color-mix(in oklch, var(--hl-shadow) 16%, transparent) 100%
+  );
+}
+
+/* --- Gilt table corners ---------------------------------------------------- */
+/* Short gold rules at the corners of a table, as a ruled ledger carries. */
+
+.hl-gilt-tables .markdown-rendered table,
+.hl-illuminated .markdown-rendered table {
+  position: relative;
+}
+
+.hl-gilt-tables .markdown-rendered table::before,
+.hl-illuminated .markdown-rendered table::before,
+.hl-gilt-tables .markdown-rendered table::after,
+.hl-illuminated .markdown-rendered table::after {
+  content: "";
+  position: absolute;
+  width: 0.9em;
+  height: 0.9em;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.hl-gilt-tables .markdown-rendered table::before,
+.hl-illuminated .markdown-rendered table::before {
+  top: -2px;
+  left: -2px;
+  border-top: 2px solid var(--hl-accent-deep);
+  border-left: 2px solid var(--hl-accent-deep);
+}
+
+.hl-gilt-tables .markdown-rendered table::after,
+.hl-illuminated .markdown-rendered table::after {
+  bottom: -2px;
+  right: -2px;
+  border-bottom: 2px solid var(--hl-accent-deep);
+  border-right: 2px solid var(--hl-accent-deep);
+}
+
+/* --- The master switch also lights the simpler flourishes ------------------ */
+/* .hl-illuminated is meant to mean "all of it", so the six from section 23
+   follow too. Each is written as its own rule there; these repeat the ones
+   that are gated purely on a class. */
+
+.hl-illuminated {
+  --scrollbar-thumb-bg: color-mix(in oklch, var(--hl-accent) 42%, transparent);
+  --scrollbar-active-thumb-bg: var(--hl-accent);
+}
+
+.hl-illuminated .markdown-source-view.mod-cm6 .cm-active.cm-line {
+  background-color: color-mix(in oklch, var(--hl-accent) 11%, transparent);
+  box-shadow: 0 0 22px 0 color-mix(in oklch, var(--hl-accent) 9%, transparent);
+}
+
+
+/* ==========================================================================
+   29. ORNAMENT ON SMALL SCREENS AND ON PAPER
+   A phone column is too narrow to carry ornament, and paper has no use for
+   any of it. Both are stripped here rather than in each rule above.
+   ========================================================================== */
+
+.is-mobile .hl-ruled-margin .markdown-preview-sizer::before,
+.is-mobile .hl-illuminated .markdown-preview-sizer::before,
+.is-mobile .hl-ruled-margin .cm-contentContainer::before,
+.is-mobile .hl-illuminated .cm-contentContainer::before,
+.is-mobile .hl-page-edge .markdown-preview-view::after,
+.is-mobile .hl-illuminated .markdown-preview-view::after,
+.is-mobile .hl-page-edge .markdown-source-view::after,
+.is-mobile .hl-illuminated .markdown-source-view::after {
+  display: none;
+}
+
+@media print {
+  .hl-callout-corners .callout::before,
+  .hl-illuminated .callout::before,
+  .hl-callout-corners .callout::after,
+  .hl-illuminated .callout::after,
+  .hl-quote-ornament .markdown-rendered blockquote::after,
+  .hl-illuminated .markdown-rendered blockquote::after,
+  .hl-ruled-margin .markdown-preview-sizer::before,
+  .hl-illuminated .markdown-preview-sizer::before,
+  .hl-page-edge .markdown-preview-view::after,
+  .hl-illuminated .markdown-preview-view::after,
+  .hl-page-edge .markdown-source-view::after,
+  .hl-illuminated .markdown-source-view::after,
+  .hl-gilt-tables .markdown-rendered table::before,
+  .hl-illuminated .markdown-rendered table::before,
+  .hl-gilt-tables .markdown-rendered table::after,
+  .hl-illuminated .markdown-rendered table::after {
+    display: none;
+  }
+
+  /* A centred small-caps title is fine on paper; the gradient rule is not. */
+  .hl-manuscript-headings .markdown-rendered h1::before,
+  .hl-illuminated .markdown-rendered h1::before {
+    background: #999999;
+  }
 }
