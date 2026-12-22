@@ -6,8 +6,30 @@ All notable changes to this theme are documented here. The format follows
 
 ## [Unreleased]
 
-- Mobile pass
-- Plugin compatibility pass
+- Optional bundled fonts
+- More community plugins
+
+## [1.2.0] - 2026-12-22
+
+### Added
+
+- **Style Settings support.** The theme now declares a settings panel: house
+  accent, the three fonts, line height and width, the five core colours with
+  separate dark and light values, and a switch for each flourish.
+- **House accents.** Gryffindor, Slytherin, Ravenclaw and Hufflepuff retune the
+  metal while keeping the parchment and oak. Off by default.
+- **House callouts**: `gryffindor`, `slytherin`, `ravenclaw` and `hufflepuff`.
+- **Flourishes**, all off by default: drop capitals, an ornamental diamond on
+  the H1 rule, wax-seal bullets, paper grain drawn as an inline SVG, warmer
+  candlelight on the active line, and gilded scrollbars.
+- **Plugin styling** for Dataview, Tasks, Kanban, Calendar, Excalidraw,
+  Admonition and Templater prompts.
+- **Mobile pass**: full-width measure, larger tap targets, smaller headings,
+  horizontally scrollable tables, and the paper grain disabled, since it is
+  expensive to composite while scrolling.
+- **Print stylesheet**: the interface is dropped, ink turns black on white,
+  callouts become ruled boxes, headings avoid page breaks, and external links
+  carry their address.
 
 ## [1.1.1] - 2026-12-14
 

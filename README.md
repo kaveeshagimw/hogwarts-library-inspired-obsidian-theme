@@ -35,6 +35,9 @@ A dark, old-world look for [Obsidian](https://obsidian.md) — dark oak, aged pa
 - **Callouts as textbook excerpts.** Each callout kind gets a hue drawn from the palette — moss, bronze, burgundy, iron-gall blue — instead of a set of bright defaults.
 - **House colours, used sparingly.** Burgundy, sage, bronze and blue appear as accents on callouts, canvas cards and the graph, never as wallpaper.
 - Styled throughout: file explorer, tabs, the command palette, tables, code blocks, checkboxes, tags, search, properties, graph view and canvas.
+- **House callouts** for notes kept by house: `> [!gryffindor]`, `> [!slytherin]`, `> [!ravenclaw]`, `> [!hufflepuff]`.
+- Styling for **Dataview, Tasks, Kanban, Calendar and Excalidraw**, so a vault built on plugins doesn't look half-finished.
+- A **mobile** pass — wider measure, larger tap targets, scrollable tables — and a **print** stylesheet that drops the interface and puts black ink on white paper.
 
 Supports both **dark** and **light** modes. Dark reads as candlelight on dark
 oak; light as daylight on aged paper, with the same antique gold and the same
@@ -70,7 +73,26 @@ For the intended look, install [EB Garamond](https://fonts.google.com/specimen/E
 
 ## Customising it
 
-Every colour in the theme is derived from one palette block at the top of `theme.css`. To retune the whole thing, override those few variables in a [CSS snippet](https://help.obsidian.md/snippets) rather than editing the theme:
+### With Style Settings (no CSS)
+
+Install the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings)
+plugin and the theme appears in its panel, where you can:
+
+- pick a **house accent** — Gryffindor, Slytherin, Ravenclaw or Hufflepuff —
+  which tints the metal while keeping the parchment and oak;
+- change the **reading, interface and monospace fonts**, the **line height**
+  and the **line width**;
+- turn on the **flourishes**, which ship off: drop capitals, ornamental
+  heading rules, wax-seal bullets, paper grain, candlelight on the active
+  line, and gilded scrollbars;
+- retune the **five core colours** the rest of the theme derives from, with
+  separate values for dark and light.
+
+### With a snippet
+
+Every colour is derived from one palette block at the top of `theme.css`. To
+retune the whole thing, override those few variables in a
+[CSS snippet](https://help.obsidian.md/snippets) rather than editing the theme:
 
 ```css
 /* Cooler, more Slytherin */
@@ -98,10 +120,12 @@ Useful handles:
 
 - [x] Light mode — aged parchment, iron-gall ink, the same gold
 - [x] A screenshot and a short gallery in the README
-- [ ] Mobile pass
-- [ ] Compatibility pass over Dataview, Tasks, Kanban, Excalidraw and Calendar
+- [x] Mobile pass
+- [x] Compatibility pass over Dataview, Tasks, Kanban, Excalidraw and Calendar
+- [x] Settings via Style Settings
+- [x] Print stylesheet
 - [ ] Optional bundled fonts, embedded as data URLs
-- [ ] Settings via Style Settings
+- [ ] A few more community plugins: Periodic Notes, Outliner, Dataloom
 
 ## Contributing
 

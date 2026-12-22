@@ -27,7 +27,250 @@
      18. Search
      19. Tags
      20. Misc polish
+     21. Houses
+     22. House callouts
+     23. Flourishes
+     24. Community plugins
+     25. Mobile
+     26. Print
+
+   Sections 21 to 23 are optional and driven by the Style Settings plugin;
+   the block below declares them. Without that plugin the theme behaves as
+   its defaults describe.
    ========================================================================== */
+
+/* @settings
+
+name: Hogwarts Library
+id: hogwarts-library
+settings:
+
+  -
+    id: hl-info
+    title: About
+    type: info-text
+    markdown: true
+    description: "Every colour in this theme is derived from one small palette, so changing a few values below retunes the whole thing. Flourishes are off by default: turn on what you like. Settings here override the theme, and your own CSS snippets still override these."
+
+  -
+    id: hl-house
+    title: House
+    type: heading
+    level: 1
+    collapsed: false
+
+  -
+    id: hl-house-select
+    title: House accent
+    description: "Tints the accent toward a house, keeping the parchment and oak. The theme's own antique gold is the default."
+    type: class-select
+    allowEmpty: false
+    default: hl-house-none
+    options:
+      -
+        label: None — antique gold
+        value: hl-house-none
+      -
+        label: Gryffindor — scarlet and gold
+        value: hl-house-gryffindor
+      -
+        label: Slytherin — emerald and silver
+        value: hl-house-slytherin
+      -
+        label: Ravenclaw — midnight blue and bronze
+        value: hl-house-ravenclaw
+      -
+        label: Hufflepuff — amber and black
+        value: hl-house-hufflepuff
+
+  -
+    id: hl-typography
+    title: Typography
+    type: heading
+    level: 1
+    collapsed: true
+
+  -
+    id: hl-font-book
+    title: Reading font
+    description: "The face used for note text. A Garamond-class serif suits the theme; anything installed on your system works."
+    type: variable-text
+    default: "EB Garamond, Garamond, Palatino Linotype, Book Antiqua, Palatino, Georgia, Times New Roman, serif"
+
+  -
+    id: hl-font-ui
+    title: Interface font
+    description: "The face used for the sidebars, tabs and menus."
+    type: variable-text
+    default: "Iowan Old Style, Sitka Text, Georgia, Palatino Linotype, Book Antiqua, serif"
+
+  -
+    id: hl-font-mono
+    title: Monospace font
+    description: "The face used for code."
+    type: variable-text
+    default: "Iosevka, Cascadia Code, JetBrains Mono, Consolas, Courier New, monospace"
+
+  -
+    id: hl-oldstyle-figures
+    title: Old-style figures in prose
+    description: "Numerals that sit on the baseline like type in a printed book. Tables and code keep lining figures regardless, so columns still align. Needs a face that provides them."
+    type: class-toggle
+    default: true
+
+  -
+    id: hl-small-caps
+    title: Small capitals on minor headings
+    description: "Sets H5 and H6, callout titles and sidebar headings in small caps."
+    type: class-toggle
+    default: true
+
+  -
+    id: line-height-normal
+    title: Line height
+    description: "Leading for note text. Old faces read better with a little more."
+    type: variable-number-slider
+    default: 1.6
+    min: 1.2
+    max: 2
+    step: 0.05
+
+  -
+    id: hl-layout
+    title: Layout
+    type: heading
+    level: 1
+    collapsed: true
+
+  -
+    id: file-line-width
+    title: Line width
+    description: "How wide a line of text runs. Readable prose is usually 60 to 80 characters."
+    type: variable-number
+    default: 44
+    format: rem
+
+  -
+    id: hl-flourishes
+    title: Flourishes
+    type: heading
+    level: 1
+    collapsed: true
+
+  -
+    id: hl-flourishes-info
+    title: ""
+    type: info-text
+    markdown: true
+    description: "These are decorative and off by default. They look best in a vault of prose and can get in the way in a vault of short notes, so try them one at a time."
+
+  -
+    id: hl-drop-caps
+    title: Drop capitals
+    description: "Sets the first letter of a note in a large initial, as a chapter opening does. Reading view only."
+    type: class-toggle
+    default: false
+
+  -
+    id: hl-ornament-rules
+    title: Ornamental heading rules
+    description: "Gives H1 a centred diamond on its rule, in the manner of a printers' ornament."
+    type: class-toggle
+    default: false
+
+  -
+    id: hl-seal-bullets
+    title: Wax-seal bullets
+    description: "Replaces list bullets with a small seal."
+    type: class-toggle
+    default: false
+
+  -
+    id: hl-paper-grain
+    title: Paper grain
+    description: "Lays a faint fibrous texture over the page. Drawn in the stylesheet, so nothing is downloaded."
+    type: class-toggle
+    default: false
+
+  -
+    id: hl-candlelight
+    title: Candlelight on the active line
+    description: "Warms the line under the cursor, as if lit from your elbow."
+    type: class-toggle
+    default: false
+
+  -
+    id: hl-gilded-scrollbars
+    title: Gilded scrollbars
+    description: "Shows the scrollbar in gold rather than keeping it nearly invisible."
+    type: class-toggle
+    default: false
+
+  -
+    id: hl-colour
+    title: Colour
+    type: heading
+    level: 1
+    collapsed: true
+
+  -
+    id: hl-colour-info
+    title: ""
+    type: info-text
+    markdown: true
+    description: "Each of these feeds the whole theme. The gold is the signature accent: links, headings and the active file all take it."
+
+  -
+    id: hl-gold
+    title: Antique gold
+    description: "The signature accent."
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-dark: "#b89a62"
+    default-light: "#7d6230"
+
+  -
+    id: hl-ink
+    title: Reading surface
+    description: "The page itself."
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-dark: "#1b1814"
+    default-light: "#f7f0df"
+
+  -
+    id: hl-parchment
+    title: Body text
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-dark: "#ddcdab"
+    default-light: "#38302a"
+
+  -
+    id: hl-oak
+    title: Panelling
+    description: "Callouts, tables, code and the surfaces a shade off the page."
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-dark: "#2a241d"
+    default-light: "#e2d7bd"
+
+  -
+    id: hl-midnight
+    title: Sidebars and shadow
+    description: "The ground behind the page: sidebars, tab bar, status bar."
+    type: variable-themed-color
+    format: hex
+    opacity: false
+    default-dark: "#15130f"
+    default-light: "#efe6d2"
+
+*/
+
 
 
 /* ==========================================================================
@@ -1239,5 +1482,642 @@ a.tag {
 @media (prefers-reduced-motion: reduce) {
   .markdown-rendered a.internal-link {
     transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   21. HOUSES
+   An optional tint toward one of the four houses, chosen in Style Settings.
+   The parchment and oak stay: only the metal changes, and the accents that
+   follow from it. No crests, no stripes, no fancy dress.
+
+   Each house sets the same five handles, so everything downstream follows
+   without further work.
+   ========================================================================== */
+
+/* --- Gryffindor: scarlet, lit by gold --------------------------------- */
+
+.theme-dark.hl-house-gryffindor {
+  --hl-gold:        #c2894f;
+  --hl-gold-bright: #dca768;
+  --hl-gold-pale:   #ebc890;
+  --hl-gold-deep:   #8f6034;
+  --hl-brass:       #a8703f;
+  --hl-burgundy:    #b4555a;
+}
+
+.theme-light.hl-house-gryffindor {
+  --hl-gold:        #8c4a2a;
+  --hl-gold-bright: #76391d;
+  --hl-gold-pale:   #5f2d16;
+  --hl-gold-deep:   #b07a52;
+  --hl-brass:       #8a4f2e;
+  --hl-burgundy:    #8a2f35;
+}
+
+/* --- Slytherin: emerald, chased with silver --------------------------- */
+
+.theme-dark.hl-house-slytherin {
+  --hl-gold:        #7fa184;
+  --hl-gold-bright: #9cbba0;
+  --hl-gold-pale:   #bcd3bf;
+  --hl-gold-deep:   #5c7a61;
+  --hl-brass:       #6f9175;
+  --hl-sage:        #5f7a63;
+}
+
+.theme-light.hl-house-slytherin {
+  --hl-gold:        #3f6448;
+  --hl-gold-bright: #2f5038;
+  --hl-gold-pale:   #22402b;
+  --hl-gold-deep:   #71957a;
+  --hl-brass:       #456b4e;
+  --hl-sage:        #445e49;
+}
+
+/* --- Ravenclaw: midnight blue and bronze ------------------------------ */
+
+.theme-dark.hl-house-ravenclaw {
+  --hl-gold:        #8098b5;
+  --hl-gold-bright: #9db2cb;
+  --hl-gold-pale:   #bccbdd;
+  --hl-gold-deep:   #5c7187;
+  --hl-brass:       #70879f;
+  --hl-ink-blue:    #8ea6c2;
+}
+
+.theme-light.hl-house-ravenclaw {
+  --hl-gold:        #3d5775;
+  --hl-gold-bright: #2d4460;
+  --hl-gold-pale:   #22354d;
+  --hl-gold-deep:   #7389a5;
+  --hl-brass:       #46617f;
+  --hl-ink-blue:    #334b67;
+}
+
+/* --- Hufflepuff: amber on black --------------------------------------- */
+
+.theme-dark.hl-house-hufflepuff {
+  --hl-gold:        #c9a548;
+  --hl-gold-bright: #e0bd63;
+  --hl-gold-pale:   #efd48d;
+  --hl-gold-deep:   #957a33;
+  --hl-brass:       #ab8c3d;
+  --hl-bronze:      #a8762f;
+}
+
+.theme-light.hl-house-hufflepuff {
+  --hl-gold:        #7a5c14;
+  --hl-gold-bright: #644b0e;
+  --hl-gold-pale:   #503c0a;
+  --hl-gold-deep:   #a6883f;
+  --hl-brass:       #6f5415;
+  --hl-bronze:      #7d5418;
+}
+
+
+/* ==========================================================================
+   22. HOUSE CALLOUTS
+   Four callout types for notes kept by house. They take the house colours
+   proper, not the accent, so they read the same whichever house tint is set:
+
+     > [!gryffindor] Quidditch practice
+     > [!slytherin]  Potions essay
+     > [!ravenclaw]  Reading list
+     > [!hufflepuff] Greenhouse rota
+   ========================================================================== */
+
+.theme-dark {
+  --callout-gryffindor: #b4555a;
+  --callout-slytherin:  #6f9175;
+  --callout-ravenclaw:  #8098b5;
+  --callout-hufflepuff: #c9a548;
+}
+
+.theme-light {
+  --callout-gryffindor: #8a2f35;
+  --callout-slytherin:  #3f6448;
+  --callout-ravenclaw:  #3d5775;
+  --callout-hufflepuff: #7a5c14;
+}
+
+.callout[data-callout="gryffindor"] { --callout-color: var(--callout-gryffindor); }
+.callout[data-callout="slytherin"]  { --callout-color: var(--callout-slytherin); }
+.callout[data-callout="ravenclaw"]  { --callout-color: var(--callout-ravenclaw); }
+.callout[data-callout="hufflepuff"] { --callout-color: var(--callout-hufflepuff); }
+
+/* Icons chosen for sense rather than heraldry: a flame, a leaf, a book,
+   a sun. All are Lucide ids, which Obsidian resolves itself. */
+.callout[data-callout="gryffindor"] { --callout-icon: flame; }
+.callout[data-callout="slytherin"]  { --callout-icon: leaf; }
+.callout[data-callout="ravenclaw"]  { --callout-icon: book-open; }
+.callout[data-callout="hufflepuff"] { --callout-icon: sun; }
+
+
+/* ==========================================================================
+   23. FLOURISHES
+   Decorative, and off unless turned on in Style Settings. Each is gated on
+   a class, so a vault that wants none of this pays nothing for it.
+   ========================================================================== */
+
+/* --- Drop capitals ----------------------------------------------------- */
+/* The first letter of a note, set large as a chapter opening. Only the first
+   paragraph, only in reading view, and never where the note opens with a
+   heading, list, quote or callout instead of prose. */
+
+.hl-drop-caps .markdown-preview-view
+  > .markdown-preview-sizer
+  > p:first-of-type:first-child::first-letter {
+  float: left;
+  font-family: var(--hl-font-display);
+  font-size: 3.1em;
+  line-height: 0.82;
+  padding: 0.08em 0.08em 0 0;
+  margin-right: 0.04em;
+  color: var(--hl-gold);
+  font-weight: var(--font-semibold);
+}
+
+/* --- Ornamental heading rules ------------------------------------------ */
+/* A diamond centred on the rule beneath H1, in the manner of a printers'
+   ornament. The rule itself is already there; this adds the lozenge. */
+
+.hl-ornament-rules .markdown-rendered h1 {
+  position: relative;
+}
+
+.hl-ornament-rules .markdown-rendered h1::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.26em;
+  width: 0.42em;
+  height: 0.42em;
+  transform: translateX(-50%) rotate(45deg);
+  background-color: var(--hl-gold);
+  opacity: 0.55;
+}
+
+/* --- Wax-seal bullets --------------------------------------------------- */
+/* A small seal in place of the usual disc. Drawn with a radial gradient, so
+   nothing is fetched and it scales with the text. */
+
+.hl-seal-bullets .markdown-rendered ul > li::marker {
+  content: "";
+}
+
+.hl-seal-bullets .markdown-rendered ul > li {
+  position: relative;
+  list-style: none;
+}
+
+.hl-seal-bullets .markdown-rendered ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.1em;
+  top: 0.62em;
+  width: 0.44em;
+  height: 0.44em;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 32%,
+    var(--hl-gold-bright) 0%,
+    var(--hl-gold) 45%,
+    var(--hl-gold-deep) 100%
+  );
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--hl-gold-deep) 55%, transparent);
+}
+
+/* --- Paper grain -------------------------------------------------------- */
+/* A faint fibrous texture over the reading surface. Drawn as an inline SVG
+   data URI: the theme guidelines forbid fetching anything, and fractal noise
+   costs nothing to ship. It sits behind the text and takes no clicks. */
+
+.hl-paper-grain .markdown-source-view,
+.hl-paper-grain .markdown-preview-view {
+  position: relative;
+}
+
+.hl-paper-grain .markdown-source-view::before,
+.hl-paper-grain .markdown-preview-view::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23g)' opacity='0.22'/></svg>");
+}
+
+/* Keep the text above the grain. */
+.hl-paper-grain .markdown-preview-sizer,
+.hl-paper-grain .cm-editor {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Candlelight -------------------------------------------------------- */
+/* The line under the cursor, warmed as though lit from your elbow. Stronger
+   than the default active line, which stays subtle. */
+
+.hl-candlelight .markdown-source-view.mod-cm6 .cm-active.cm-line {
+  background-color: color-mix(in oklch, var(--hl-gold) 11%, transparent);
+  box-shadow: 0 0 22px 0 color-mix(in oklch, var(--hl-gold) 9%, transparent);
+}
+
+/* --- Gilded scrollbars --------------------------------------------------- */
+
+.hl-gilded-scrollbars {
+  --scrollbar-thumb-bg: color-mix(in oklch, var(--hl-gold) 42%, transparent);
+  --scrollbar-active-thumb-bg: var(--hl-gold);
+}
+
+/* --- Typography toggles -------------------------------------------------- */
+/* These two ship on. The rules in section 03 are the on state, so each toggle
+   only needs to describe what turning it off does. */
+
+body:not(.hl-oldstyle-figures) .markdown-preview-view,
+body:not(.hl-oldstyle-figures) .markdown-source-view.mod-cm6 .cm-content {
+  font-variant-numeric: lining-num;
+  -webkit-font-feature-settings: "liga" 1, "clig" 1;
+  font-feature-settings: "liga" 1, "clig" 1;
+}
+
+body:not(.hl-small-caps) .markdown-rendered h5,
+body:not(.hl-small-caps) .markdown-rendered h6,
+body:not(.hl-small-caps) .callout-title,
+body:not(.hl-small-caps) .markdown-rendered table thead th,
+body:not(.hl-small-caps) .nav-header .tree-item-self,
+body:not(.hl-small-caps) .vertical-tab-header-group-title,
+body:not(.hl-small-caps) .setting-item-heading .setting-item-name {
+  font-variant: normal;
+  letter-spacing: normal;
+}
+
+
+/* ==========================================================================
+   24. COMMUNITY PLUGINS
+   Popular plugins draw their own markup, and a theme that ignores them leaves
+   a vault looking half-finished. These rules are deliberately light: they set
+   colours and borders from the palette and leave layout alone, so a plugin
+   update is unlikely to break them.
+   ========================================================================== */
+
+/* --- Dataview ----------------------------------------------------------- */
+
+.markdown-rendered .dataview.table-view-table {
+  width: 100%;
+}
+
+.markdown-rendered .dataview.table-view-table > thead > tr > th {
+  font-family: var(--hl-font-display);
+  color: var(--hl-gold);
+  border-bottom: 2px solid var(--hl-gold-deep);
+}
+
+.markdown-rendered .dataview.table-view-table > tbody > tr:nth-child(even) {
+  background-color: color-mix(in oklch, var(--hl-oak) 32%, transparent);
+}
+
+.markdown-rendered .dataview.task-list-item-checkbox {
+  accent-color: var(--hl-gold);
+}
+
+/* Inline fields and their keys, as a pencilled annotation. */
+.markdown-rendered .dataview.inline-field-key {
+  color: var(--hl-brass);
+  font-family: var(--hl-font-display);
+  background-color: transparent;
+}
+
+.markdown-rendered .dataview.inline-field-value {
+  color: var(--text-normal);
+  background-color: color-mix(in oklch, var(--hl-gold) 8%, transparent);
+  border-radius: var(--radius-s);
+  padding: 0 0.3em;
+}
+
+.markdown-rendered .dataview-error,
+.markdown-rendered .dataview-error-box {
+  background-color: var(--background-modifier-error);
+  border: 1px solid var(--hl-burgundy);
+  border-radius: var(--radius-m);
+  color: var(--text-error);
+}
+
+/* --- Tasks --------------------------------------------------------------- */
+
+.markdown-rendered .tasks-backlink {
+  color: var(--hl-brass);
+  font-size: var(--font-smaller);
+}
+
+.markdown-rendered .tasks-edit,
+.markdown-rendered .tasks-postpone {
+  filter: none;
+  opacity: 0.6;
+}
+
+.markdown-rendered .tasks-edit:hover,
+.markdown-rendered .tasks-postpone:hover {
+  opacity: 1;
+}
+
+/* Due, scheduled and priority markers read as marginalia, not as badges. */
+.markdown-rendered .task-due,
+.markdown-rendered .task-scheduled,
+.markdown-rendered .task-start,
+.markdown-rendered .task-done {
+  color: var(--text-muted);
+  font-size: var(--font-smaller);
+}
+
+.markdown-rendered .task-priority {
+  opacity: 0.85;
+}
+
+/* --- Kanban --------------------------------------------------------------- */
+
+.kanban-plugin {
+  background-color: var(--hl-midnight);
+}
+
+.kanban-plugin__board > div > div {
+  gap: 0.6rem;
+}
+
+.kanban-plugin__lane {
+  background-color: var(--hl-oak-deep);
+  border: 1px solid var(--hl-oak-light);
+  border-radius: var(--radius-m);
+}
+
+.kanban-plugin__lane-header-wrapper {
+  border-bottom: 1px solid var(--hl-oak-light);
+}
+
+.kanban-plugin__lane-title {
+  font-family: var(--hl-font-display);
+  color: var(--hl-gold);
+}
+
+.kanban-plugin__item {
+  background-color: var(--hl-oak);
+  border: 1px solid var(--hl-oak-light);
+  border-radius: var(--radius-s);
+}
+
+.kanban-plugin__item:hover {
+  border-color: var(--hl-gold-deep);
+}
+
+.kanban-plugin__item-title-wrapper {
+  color: var(--text-normal);
+}
+
+/* --- Calendar -------------------------------------------------------------- */
+
+.workspace-leaf-content[data-type="calendar"] {
+  --color-background-heading: transparent;
+  --color-background-day: transparent;
+  --color-background-weeknum: transparent;
+  --color-dot: var(--hl-gold);
+  --color-arrow: var(--hl-brass);
+  --color-text-title: var(--hl-gold);
+  --color-text-heading: var(--hl-brass);
+  --color-text-day: var(--text-normal);
+  --color-text-today: var(--hl-gold-bright);
+  --color-text-weeknum: var(--text-faint);
+}
+
+.workspace-leaf-content[data-type="calendar"] .title {
+  font-family: var(--hl-font-display);
+}
+
+.workspace-leaf-content[data-type="calendar"] .day.active,
+.workspace-leaf-content[data-type="calendar"] .day:hover {
+  background-color: color-mix(in oklch, var(--hl-gold) 16%, transparent);
+}
+
+/* --- Excalidraw ------------------------------------------------------------ */
+/* Only the frame is themed. The drawing surface is left alone: a drawing is
+   the user's own, and tinting it would change their colours. */
+
+.excalidraw-wrapper .App-menu__left,
+.excalidraw .Island {
+  background-color: var(--hl-oak-deep);
+  border: 1px solid var(--hl-oak-light);
+  border-radius: var(--radius-m);
+  color: var(--text-normal);
+}
+
+.excalidraw .ToolIcon__icon {
+  color: var(--text-muted);
+}
+
+.excalidraw .ToolIcon__icon:hover {
+  color: var(--hl-gold);
+}
+
+/* --- Admonition (legacy callouts) ------------------------------------------ */
+
+.admonition {
+  background-color: var(--hl-oak-deep);
+  border-radius: var(--callout-radius);
+}
+
+.admonition-title {
+  font-family: var(--hl-font-display);
+}
+
+/* --- Templater, QuickAdd and other prompt-style modals --------------------- */
+/* These reuse Obsidian's own prompt markup, so section 14 already covers them.
+   This only fixes the suggestion container some of them render inline. */
+
+.templater-prompt-div textarea,
+.templater-prompt-div input {
+  background-color: var(--hl-oak-deep);
+  border: 1px solid var(--hl-oak-lighter);
+  color: var(--text-normal);
+}
+
+
+/* ==========================================================================
+   25. MOBILE
+   A phone is read at arm's length with a thumb, so the measure narrows, the
+   margins tighten and anything that must be tapped grows. The look is the
+   same; only the handling changes.
+   ========================================================================== */
+
+.is-mobile {
+  /* The line width is a desktop luxury; on a phone the screen sets it. */
+  --file-line-width: 100%;
+  --file-margins: 1.1rem 1rem 4rem;
+
+  /* Tap targets. Obsidian's defaults are fine for a mouse and mean for a
+     thumb. */
+  --nav-item-size: var(--font-ui-medium);
+  --nav-item-padding: 8px 10px 8px 12px;
+  --checkbox-size: 18px;
+  --icon-size: var(--icon-m);
+}
+
+/* Headings step down: a 2.1em H1 eats a phone screen. */
+.is-mobile {
+  --h1-size: 1.7em;
+  --h2-size: 1.42em;
+  --h3-size: 1.22em;
+  --h4-size: 1.08em;
+}
+
+/* Callouts and code lose the generous desktop padding. */
+.is-mobile {
+  --callout-padding: 0.7em 0.85em;
+}
+
+.is-mobile .markdown-rendered pre {
+  padding: 0.7em 0.8em;
+}
+
+/* Tables scroll rather than squeeze, so columns stay readable. */
+.is-mobile .markdown-rendered table {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* The drop cap is a printed-page conceit and crowds a narrow column. */
+.is-mobile.hl-drop-caps .markdown-preview-view
+  > .markdown-preview-sizer
+  > p:first-of-type:first-child::first-letter {
+  font-size: 2.4em;
+}
+
+/* Paper grain is costly to composite while scrolling on a phone. */
+.is-mobile.hl-paper-grain .markdown-source-view::before,
+.is-mobile.hl-paper-grain .markdown-preview-view::before {
+  display: none;
+}
+
+/* The mobile toolbar and drawers, in oak. */
+.is-mobile .mobile-toolbar,
+.is-mobile .mobile-navbar {
+  background-color: var(--hl-midnight);
+  border-top: 1px solid var(--hl-oak-light);
+}
+
+.is-mobile .menu {
+  background-color: var(--hl-oak-deep);
+  border: 1px solid var(--hl-oak-lighter);
+}
+
+
+/* ==========================================================================
+   26. PRINT
+   A printed note should look like a page from a book, not a screenshot of an
+   application. The interface goes, the ink turns black, and the decoration
+   that only makes sense lit from behind is dropped.
+   ========================================================================== */
+
+@media print {
+  /* Ink on white. A parchment ground would drink a cartridge and read worse
+     than plain paper. */
+  body,
+  .theme-dark,
+  .theme-light {
+    --background-primary: #ffffff;
+    --background-primary-alt: #ffffff;
+    --background-secondary: #ffffff;
+    --text-normal: #000000;
+    --text-muted: #3a3a3a;
+    --text-faint: #5a5a5a;
+    --h1-color: #000000;
+    --h2-color: #000000;
+    --h3-color: #000000;
+    --h4-color: #000000;
+    --h5-color: #000000;
+    --h6-color: #000000;
+    --link-color: #000000;
+    --link-external-color: #000000;
+    --code-background: #f4f4f4;
+    --blockquote-color: #2a2a2a;
+    --blockquote-border-color: #999999;
+  }
+
+  /* The application itself does not belong on paper. */
+  .workspace-ribbon,
+  .workspace-split.mod-left-split,
+  .workspace-split.mod-right-split,
+  .workspace-tabs .workspace-tab-header-container,
+  .status-bar,
+  .titlebar,
+  .view-header,
+  .mobile-toolbar,
+  .mobile-navbar {
+    display: none;
+  }
+
+  /* The page takes the whole sheet, with the printer's own margins. */
+  .markdown-preview-view,
+  .markdown-source-view {
+    --file-line-width: 100%;
+    --file-margins: 0;
+  }
+
+  /* Decoration that depends on light from behind. */
+  .markdown-rendered img:not(.emoji) {
+    box-shadow: none;
+  }
+
+  .hl-paper-grain .markdown-source-view::before,
+  .hl-paper-grain .markdown-preview-view::before {
+    display: none;
+  }
+
+  .markdown-rendered blockquote::before {
+    display: none;
+  }
+
+  /* Callouts become ruled boxes: a tint that reads on screen turns to mud in
+     a printer. */
+  .callout {
+    background-color: transparent;
+    border: 1px solid #999999;
+    box-shadow: none;
+    color: #000000;
+  }
+
+  .callout-title-inner {
+    color: #000000;
+  }
+
+  /* Keep things whole across a page break where we can. */
+  .markdown-rendered h1,
+  .markdown-rendered h2,
+  .markdown-rendered h3,
+  .markdown-rendered h4,
+  .markdown-rendered h5,
+  .markdown-rendered h6 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .markdown-rendered pre,
+  .markdown-rendered blockquote,
+  .markdown-rendered table,
+  .callout {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* A link's target is lost on paper, so external ones carry their address.
+     Internal links stay clean: a vault path helps nobody holding a sheet. */
+  .markdown-rendered a.external-link::after {
+    content: " <" attr(href) ">";
+    font-size: 0.85em;
+    color: #5a5a5a;
+    word-break: break-all;
   }
 }
