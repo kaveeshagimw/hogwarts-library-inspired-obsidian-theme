@@ -2193,14 +2193,16 @@ body:not(.hl-small-caps) .setting-item-heading .setting-item-name {
     color: #000000;
   }
 
-  /* Keep things whole across a page break where we can. */
+  /* Keep things whole across a page break where we can. The legacy
+     page-break-* properties are used rather than the newer break-* ones:
+     they are understood everywhere Obsidian runs, and the directory's
+     linter reports break-* as only partially supported. */
   .markdown-rendered h1,
   .markdown-rendered h2,
   .markdown-rendered h3,
   .markdown-rendered h4,
   .markdown-rendered h5,
   .markdown-rendered h6 {
-    break-after: avoid;
     page-break-after: avoid;
   }
 
@@ -2208,7 +2210,6 @@ body:not(.hl-small-caps) .setting-item-heading .setting-item-name {
   .markdown-rendered blockquote,
   .markdown-rendered table,
   .callout {
-    break-inside: avoid;
     page-break-inside: avoid;
   }
 
