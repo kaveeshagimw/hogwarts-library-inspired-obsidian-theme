@@ -33,6 +33,7 @@
      24. Community plugins
      25. Mobile
      26. Print
+     27. Interface legibility
 
    Sections 21 to 23 are optional and driven by the Style Settings plugin;
    the block below declares them. Without that plugin the theme behaves as
@@ -124,6 +125,13 @@ settings:
     description: "Sets H5 and H6, callout titles and sidebar headings in small caps."
     type: class-toggle
     default: true
+
+  -
+    id: hl-ui-larger
+    title: Larger interface text
+    description: "Enlarges the sidebars, tabs and menus by a step. The theme leaves these at Obsidian's own sizes and adds weight instead, which is what a serif needs at small sizes, but a larger interface helps on a big screen."
+    type: class-toggle
+    default: false
 
   -
     id: line-height-normal
@@ -381,10 +389,19 @@ settings:
   --color-base-60: var(--hl-parchment-dim);
   --color-base-100: var(--hl-parchment);
 
+  /* The accent, which a house may override. Where no house is set the
+     fallback is the palette's own gold, which Style Settings may in turn
+     have replaced with a chosen colour. */
+  --hl-accent:        var(--hl-house-gold, var(--hl-gold));
+  --hl-accent-bright: var(--hl-house-gold-bright, var(--hl-gold-bright));
+  --hl-accent-pale:   var(--hl-house-gold-pale, var(--hl-gold-pale));
+  --hl-accent-deep:   var(--hl-house-gold-deep, var(--hl-gold-deep));
+  --hl-accent-brass:  var(--hl-house-brass, var(--hl-brass));
+
   /* --- Extended colours ------------------------------------------------ */
   /* Desaturated so no single hue shouts over the parchment. */
   --color-orange: var(--hl-bronze);
-  --color-yellow: var(--hl-gold);
+  --color-yellow: var(--hl-accent);
   --color-green:  var(--hl-sage-light);
   --color-cyan:   var(--hl-teal);
   --color-pink:   var(--hl-burgundy-light);
@@ -395,35 +412,35 @@ settings:
   --background-secondary:     var(--hl-midnight);
   --background-secondary-alt: var(--hl-oak);
 
-  --background-modifier-hover:         color-mix(in oklch, var(--hl-gold) 9%, transparent);
-  --background-modifier-active-hover:  color-mix(in oklch, var(--hl-gold) 16%, transparent);
+  --background-modifier-hover:         color-mix(in oklch, var(--hl-accent) 9%, transparent);
+  --background-modifier-active-hover:  color-mix(in oklch, var(--hl-accent) 16%, transparent);
   --background-modifier-border:        var(--hl-oak-light);
   --background-modifier-border-hover:  var(--hl-oak-lighter);
-  --background-modifier-border-focus:  var(--hl-gold-deep);
+  --background-modifier-border-focus:  var(--hl-accent-deep);
   --background-modifier-form-field:    var(--hl-oak-deep);
   --background-modifier-message:       var(--hl-oak);
 
   /* --- Interactive ----------------------------------------------------- */
   --interactive-normal:        var(--hl-oak);
   --interactive-hover:         var(--hl-oak-light);
-  --interactive-accent:        var(--hl-gold-deep);
-  --interactive-accent-hover:  var(--hl-gold);
+  --interactive-accent:        var(--hl-accent-deep);
+  --interactive-accent-hover:  var(--hl-accent);
 
   /* --- Text ------------------------------------------------------------ */
   --text-normal: var(--hl-parchment);
   --text-muted:  var(--hl-parchment-dim);
   --text-faint:  var(--hl-parchment-faint);
 
-  --text-accent:       var(--hl-gold);
-  --text-accent-hover: var(--hl-gold-bright);
+  --text-accent:       var(--hl-accent);
+  --text-accent-hover: var(--hl-accent-bright);
 
   --text-success: var(--hl-sage-light);
   --text-warning: var(--hl-bronze);
 
-  --text-selection:    color-mix(in oklch, var(--hl-gold) 22%, transparent);
-  --text-highlight-bg: color-mix(in oklch, var(--hl-gold) 28%, transparent);
+  --text-selection:    color-mix(in oklch, var(--hl-accent) 22%, transparent);
+  --text-highlight-bg: color-mix(in oklch, var(--hl-accent) 28%, transparent);
 
-  --caret-color: var(--hl-gold-bright);
+  --caret-color: var(--hl-accent-bright);
 
   /* --- Mono ------------------------------------------------------------ */
   --mono-0:   #000000;
@@ -526,7 +543,7 @@ body {
 
 .theme-dark,
 .theme-light {
-  --bold-color:   var(--hl-gold-pale);
+  --bold-color:   var(--hl-accent-pale);
   --italic-color: var(--hl-parchment);
   --heading-formatting: var(--hl-oak-lighter);
 }
@@ -574,7 +591,7 @@ body {
 .theme-dark,
 .theme-light {
   --divider-color: var(--hl-oak-light);
-  --divider-color-hover: var(--hl-gold-deep);
+  --divider-color-hover: var(--hl-accent-deep);
 }
 
 /* The reading surface sits a shade proud of the window, like a page resting
@@ -629,9 +646,9 @@ body {
 
 .theme-dark,
 .theme-light {
-  --h1-color: var(--hl-gold-bright);
-  --h2-color: var(--hl-gold);
-  --h3-color: var(--hl-brass);
+  --h1-color: var(--hl-accent-bright);
+  --h2-color: var(--hl-accent);
+  --h3-color: var(--hl-accent-brass);
   --h4-color: var(--hl-parchment);
   --h5-color: var(--hl-parchment-dim);
   --h6-color: var(--hl-parchment-faint);
@@ -649,13 +666,13 @@ body {
 /* H1 wears a rule beneath it, as a chapter opening does. */
 .markdown-rendered h1 {
   padding-bottom: 0.3em;
-  border-bottom: 1px solid color-mix(in oklch, var(--hl-gold) 32%, transparent);
+  border-bottom: 1px solid color-mix(in oklch, var(--hl-accent) 32%, transparent);
 }
 
 /* H2 gets a lighter rule, H3 and below none, so the page has a clear spine. */
 .markdown-rendered h2 {
   padding-bottom: 0.22em;
-  border-bottom: 1px solid color-mix(in oklch, var(--hl-gold) 15%, transparent);
+  border-bottom: 1px solid color-mix(in oklch, var(--hl-accent) 15%, transparent);
 }
 
 .markdown-rendered h5,
@@ -666,12 +683,12 @@ body {
 /* Mirror the rules in the editor so writing and reading views agree. */
 .markdown-source-view.mod-cm6 .HyperMD-header-1 {
   padding-bottom: 0.3em;
-  border-bottom: 1px solid color-mix(in oklch, var(--hl-gold) 32%, transparent);
+  border-bottom: 1px solid color-mix(in oklch, var(--hl-accent) 32%, transparent);
 }
 
 .markdown-source-view.mod-cm6 .HyperMD-header-2 {
   padding-bottom: 0.22em;
-  border-bottom: 1px solid color-mix(in oklch, var(--hl-gold) 15%, transparent);
+  border-bottom: 1px solid color-mix(in oklch, var(--hl-accent) 15%, transparent);
 }
 
 
@@ -696,8 +713,8 @@ body {
 
 .theme-dark,
 .theme-light {
-  --link-color:       var(--hl-gold);
-  --link-color-hover: var(--hl-gold-bright);
+  --link-color:       var(--hl-accent);
+  --link-color-hover: var(--hl-accent-bright);
 
   --link-external-color:       var(--hl-bronze);
   --link-external-color-hover: color-mix(in oklch, var(--hl-bronze) 75%, var(--hl-parchment));
@@ -710,14 +727,14 @@ body {
 /* A hairline under internal links: present, but quieter than an underline. */
 .markdown-rendered a.internal-link,
 .markdown-source-view.mod-cm6 .cm-hmd-internal-link .cm-underline {
-  border-bottom: 1px solid color-mix(in oklch, var(--hl-gold) 38%, transparent);
+  border-bottom: 1px solid color-mix(in oklch, var(--hl-accent) 38%, transparent);
   text-decoration: none;
   transition: border-color 120ms ease, color 120ms ease;
 }
 
 .markdown-rendered a.internal-link:hover,
 .markdown-source-view.mod-cm6 .cm-hmd-internal-link .cm-underline:hover {
-  border-bottom-color: var(--hl-gold-bright);
+  border-bottom-color: var(--hl-accent-bright);
 }
 
 /* Link brackets recede; the text is what matters. */
@@ -739,7 +756,7 @@ body {
 
 .theme-dark,
 .theme-light {
-  --blockquote-border-color: var(--hl-gold-deep);
+  --blockquote-border-color: var(--hl-accent-deep);
   --blockquote-color: var(--hl-parchment-dim);
   --blockquote-background-color: color-mix(in oklch, var(--hl-oak) 55%, transparent);
 }
@@ -761,7 +778,7 @@ body {
   font-family: var(--hl-font-display);
   font-size: 2.6em;
   line-height: 1;
-  color: color-mix(in oklch, var(--hl-gold) 16%, transparent);
+  color: color-mix(in oklch, var(--hl-accent) 16%, transparent);
   pointer-events: none;
   user-select: none;
 }
@@ -792,10 +809,10 @@ body {
   --callout-summary:   var(--hl-teal);
   --callout-tip:       var(--hl-sage);
   --callout-success:   var(--hl-sage-light);
-  --callout-question:  var(--hl-gold);
-  --callout-todo:      var(--hl-brass);
+  --callout-question:  var(--hl-accent);
+  --callout-todo:      var(--hl-accent-brass);
   --callout-warning:   var(--hl-bronze);
-  --callout-important: var(--hl-gold-bright);
+  --callout-important: var(--hl-accent-bright);
   --callout-fail:      var(--color-red);
   --callout-error:     var(--hl-burgundy-light);
   --callout-bug:       var(--hl-burgundy);
@@ -856,14 +873,14 @@ body {
 .theme-light {
   --code-normal:      var(--hl-parchment-dim);
   --code-comment:     var(--hl-parchment-faint);
-  --code-function:    var(--hl-gold-bright);
+  --code-function:    var(--hl-accent-bright);
   --code-important:   var(--hl-burgundy-light);
   --code-keyword:     var(--hl-bronze);
   --code-operator:    var(--hl-parchment-dim);
   --code-property:    var(--hl-sage-light);
   --code-punctuation: var(--hl-parchment-faint);
   --code-string:      var(--hl-sage-light);
-  --code-tag:         var(--hl-gold);
+  --code-tag:         var(--hl-accent);
   --code-value:       var(--hl-teal);
 }
 
@@ -882,13 +899,13 @@ body {
   /* Keyword and tag are the two syntax colours that sit closest to the
      plate, so on paper they take a deeper cut of the same hue. */
   --code-keyword: color-mix(in oklch, var(--hl-bronze) 80%, var(--hl-parchment));
-  --code-tag:     var(--hl-gold-bright);
+  --code-tag:     var(--hl-accent-bright);
 
   /* Body code is read at length, so on paper it takes the full ink rather
      than the dimmed tone that works against a dark ground. */
   --code-normal:   var(--hl-parchment);
   --code-operator: var(--hl-parchment);
-  --code-function: var(--hl-gold-pale);
+  --code-function: var(--hl-accent-pale);
   --code-property: var(--hl-sage);
   --code-string:   var(--hl-sage);
 
@@ -902,8 +919,8 @@ body {
 .markdown-rendered code:not(pre > code) {
   padding: 0.12em 0.36em;
   border-radius: var(--radius-s);
-  border: 1px solid color-mix(in oklch, var(--hl-gold) 14%, transparent);
-  color: var(--hl-gold-pale);
+  border: 1px solid color-mix(in oklch, var(--hl-accent) 14%, transparent);
+  color: var(--hl-accent-pale);
 }
 
 /* Fenced blocks: ruled, inset, and set off from the text. */
@@ -960,20 +977,20 @@ body {
 
   --table-header-background: color-mix(in oklch, var(--hl-oak) 70%, transparent);
   --table-header-background-hover: var(--hl-oak-light);
-  --table-header-border-color: var(--hl-gold-deep);
-  --table-header-color: var(--hl-gold);
+  --table-header-border-color: var(--hl-accent-deep);
+  --table-header-color: var(--hl-accent);
 
   --table-text-color: var(--text-normal);
   --table-row-alt-background: color-mix(in oklch, var(--hl-oak) 32%, transparent);
-  --table-row-background-hover: color-mix(in oklch, var(--hl-gold) 7%, transparent);
-  --table-row-alt-background-hover: color-mix(in oklch, var(--hl-gold) 9%, transparent);
+  --table-row-background-hover: color-mix(in oklch, var(--hl-accent) 7%, transparent);
+  --table-row-alt-background-hover: color-mix(in oklch, var(--hl-accent) 9%, transparent);
   --table-column-alt-background: transparent;
 
-  --table-selection: color-mix(in oklch, var(--hl-gold) 16%, transparent);
-  --table-selection-border-color: var(--hl-gold);
+  --table-selection: color-mix(in oklch, var(--hl-accent) 16%, transparent);
+  --table-selection-border-color: var(--hl-accent);
 
   --table-drag-handle-color: var(--hl-parchment-faint);
-  --table-drag-handle-color-active: var(--hl-gold);
+  --table-drag-handle-color-active: var(--hl-accent);
   --table-add-button-border-color: var(--hl-oak-light);
 }
 
@@ -997,21 +1014,21 @@ body {
 
 .theme-dark,
 .theme-light {
-  --checkbox-color:              var(--hl-gold-deep);
-  --checkbox-color-hover:        var(--hl-gold);
+  --checkbox-color:              var(--hl-accent-deep);
+  --checkbox-color-hover:        var(--hl-accent);
   --checkbox-border-color:       var(--hl-oak-lighter);
-  --checkbox-border-color-hover: var(--hl-gold-deep);
+  --checkbox-border-color-hover: var(--hl-accent-deep);
   --checkbox-marker-color:       var(--hl-midnight);
   --checklist-done-color:        var(--hl-parchment-faint);
 }
 
 /* Bullets in gold, so a list reads as a ruled index. */
 .markdown-rendered ul > li::marker {
-  color: var(--hl-gold-deep);
+  color: var(--hl-accent-deep);
 }
 
 .markdown-rendered ol > li::marker {
-  color: var(--hl-brass);
+  color: var(--hl-accent-brass);
   font-variant-numeric: oldstyle-num;
 }
 
@@ -1030,8 +1047,8 @@ body {
   background: linear-gradient(
     to right,
     transparent,
-    color-mix(in oklch, var(--hl-gold) 45%, transparent) 20%,
-    color-mix(in oklch, var(--hl-gold) 45%, transparent) 80%,
+    color-mix(in oklch, var(--hl-accent) 45%, transparent) 20%,
+    color-mix(in oklch, var(--hl-accent) 45%, transparent) 80%,
     transparent
   );
   margin: 2.4em 0;
@@ -1045,10 +1062,13 @@ body {
    ========================================================================== */
 
 body {
+  /* A serif at interface sizes renders thin, so the sidebar carries a
+     little more weight than Obsidian's default. The size stays small: a
+     file tree is a long list, and a larger row makes it sprawl. */
   --nav-item-size: var(--font-ui-small);
-  --nav-item-weight: var(--font-normal);
-  --nav-item-weight-hover: var(--font-normal);
-  --nav-item-weight-active: var(--font-medium);
+  --nav-item-weight: var(--font-medium);
+  --nav-item-weight-hover: var(--font-medium);
+  --nav-item-weight-active: var(--font-semibold);
   --nav-item-padding: 4px 8px 4px 10px;
   --nav-item-children-padding-start: 14px;
   --nav-item-children-margin-start: 11px;
@@ -1059,30 +1079,30 @@ body {
 
 .theme-dark,
 .theme-light {
-  --nav-item-color:             var(--hl-parchment-dim);
+  --nav-item-color:             var(--hl-parchment);
   --nav-item-color-hover:       var(--hl-parchment);
-  --nav-item-color-active:      var(--hl-gold-bright);
-  --nav-item-color-selected:    var(--hl-gold-bright);
-  --nav-item-color-highlighted: var(--hl-gold);
+  --nav-item-color-active:      var(--hl-accent-bright);
+  --nav-item-color-selected:    var(--hl-accent-bright);
+  --nav-item-color-highlighted: var(--hl-accent);
 
-  --nav-item-background-hover:    color-mix(in oklch, var(--hl-gold) 8%, transparent);
-  --nav-item-background-active:   color-mix(in oklch, var(--hl-gold) 13%, transparent);
-  --nav-item-background-selected: color-mix(in oklch, var(--hl-gold) 13%, transparent);
+  --nav-item-background-hover:    color-mix(in oklch, var(--hl-accent) 8%, transparent);
+  --nav-item-background-active:   color-mix(in oklch, var(--hl-accent) 13%, transparent);
+  --nav-item-background-selected: color-mix(in oklch, var(--hl-accent) 13%, transparent);
 
   --nav-indentation-guide-color: color-mix(in oklch, var(--hl-oak-lighter) 70%, transparent);
   --nav-collapse-icon-color:           var(--hl-parchment-faint);
-  --nav-collapse-icon-color-collapsed: var(--hl-brass);
+  --nav-collapse-icon-color-collapsed: var(--hl-accent-brass);
 
-  --nav-heading-color:                 var(--hl-brass);
-  --nav-heading-color-hover:           var(--hl-gold);
+  --nav-heading-color:                 var(--hl-accent-brass);
+  --nav-heading-color-hover:           var(--hl-accent);
   --nav-heading-color-collapsed:       var(--hl-parchment-faint);
-  --nav-heading-color-colapsed-hover:  var(--hl-gold);
+  --nav-heading-color-colapsed-hover:  var(--hl-accent);
 }
 
 /* The active file gets a gilt spine on its left edge. */
 .nav-file-title.is-active,
 .nav-folder-title.is-active {
-  box-shadow: inset 2px 0 0 0 var(--hl-gold);
+  box-shadow: inset 2px 0 0 0 var(--hl-accent);
 }
 
 /* Folder names in the book face, so the shelf reads as a catalogue. */
@@ -1124,7 +1144,7 @@ body {
 }
 
 .workspace-ribbon .side-dock-ribbon-action:hover {
-  color: var(--hl-gold);
+  color: var(--hl-accent);
 }
 
 /* Status bar, a brass footer rule. */
@@ -1166,9 +1186,9 @@ body {
   --tab-text-color:                        var(--hl-parchment-faint);
   --tab-text-color-active:                 var(--hl-parchment-dim);
   --tab-text-color-focused:                var(--hl-parchment-dim);
-  --tab-text-color-focused-active:         var(--hl-gold-bright);
-  --tab-text-color-focused-highlighted:    var(--hl-gold);
-  --tab-text-color-focused-active-current: var(--hl-gold-bright);
+  --tab-text-color-focused-active:         var(--hl-accent-bright);
+  --tab-text-color-focused-highlighted:    var(--hl-accent);
+  --tab-text-color-focused-active-current: var(--hl-accent-bright);
 
   --tab-stacked-shadow: -6px 0 12px 0 color-mix(in oklch, var(--hl-shadow) 60%, transparent);
 
@@ -1181,7 +1201,7 @@ body {
 
 /* A gilt line across the top of the active tab. */
 .workspace-tab-header.is-active .workspace-tab-header-inner {
-  box-shadow: inset 0 2px 0 0 var(--hl-gold);
+  box-shadow: inset 0 2px 0 0 var(--hl-accent);
 }
 
 .workspace-tab-header-inner-title {
@@ -1228,8 +1248,8 @@ input[type="number"]:focus,
 textarea:focus,
 select:focus,
 .dropdown:focus {
-  border-color: var(--hl-gold-deep);
-  box-shadow: 0 0 0 2px color-mix(in oklch, var(--hl-gold) 18%, transparent);
+  border-color: var(--hl-accent-deep);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--hl-accent) 18%, transparent);
 }
 
 button.mod-cta {
@@ -1250,12 +1270,12 @@ button.mod-cta {
 }
 
 .suggestion-item.is-selected {
-  background-color: color-mix(in oklch, var(--hl-gold) 14%, transparent);
-  box-shadow: inset 2px 0 0 0 var(--hl-gold);
+  background-color: color-mix(in oklch, var(--hl-accent) 14%, transparent);
+  box-shadow: inset 2px 0 0 0 var(--hl-accent);
 }
 
 .suggestion-highlight {
-  color: var(--hl-gold-bright);
+  color: var(--hl-accent-bright);
   font-weight: var(--font-semibold);
 }
 
@@ -1265,7 +1285,7 @@ button.mod-cta {
   font-family: var(--hl-font-display);
   font-variant: small-caps;
   letter-spacing: 0.05em;
-  color: var(--hl-gold);
+  color: var(--hl-accent);
 }
 
 /* Tooltips, as a pencilled note. */
@@ -1282,8 +1302,8 @@ button.mod-cta {
 .theme-dark,
 .theme-light {
   --scrollbar-bg: transparent;
-  --scrollbar-thumb-bg: color-mix(in oklch, var(--hl-gold) 16%, transparent);
-  --scrollbar-active-thumb-bg: color-mix(in oklch, var(--hl-gold) 38%, transparent);
+  --scrollbar-thumb-bg: color-mix(in oklch, var(--hl-accent) 16%, transparent);
+  --scrollbar-active-thumb-bg: color-mix(in oklch, var(--hl-accent) 38%, transparent);
 }
 
 
@@ -1296,9 +1316,9 @@ button.mod-cta {
 .theme-dark,
 .theme-light {
   --graph-text:            var(--hl-parchment-dim);
-  --graph-line:            color-mix(in oklch, var(--hl-gold) 22%, transparent);
-  --graph-node:            var(--hl-gold);
-  --graph-node-focused:    var(--hl-gold-pale);
+  --graph-line:            color-mix(in oklch, var(--hl-accent) 22%, transparent);
+  --graph-node:            var(--hl-accent);
+  --graph-node-focused:    var(--hl-accent-pale);
   --graph-node-unresolved: color-mix(in oklch, var(--hl-parchment-faint) 55%, transparent);
   --graph-node-tag:        var(--hl-sage-light);
   --graph-node-attachment: var(--hl-bronze);
@@ -1327,7 +1347,7 @@ button.mod-cta {
 .theme-dark,
 .theme-light {
   --canvas-background: var(--hl-midnight);
-  --canvas-dot-pattern: color-mix(in oklch, var(--hl-gold) 11%, transparent);
+  --canvas-dot-pattern: color-mix(in oklch, var(--hl-accent) 11%, transparent);
   --canvas-card-label-color: var(--hl-parchment-faint);
 
   /* Card colours take ordinary CSS colours, as the extended palette does. */
@@ -1344,7 +1364,7 @@ button.mod-cta {
 }
 
 .canvas-node.is-focused .canvas-node-container {
-  box-shadow: 0 0 0 2px var(--hl-gold);
+  box-shadow: 0 0 0 2px var(--hl-accent);
 }
 
 
@@ -1360,17 +1380,17 @@ button.mod-cta {
 
 .search-result-file-title {
   font-family: var(--hl-font-display);
-  color: var(--hl-gold);
+  color: var(--hl-accent);
 }
 
 .search-result-file-matched-text {
-  background-color: color-mix(in oklch, var(--hl-gold) 28%, transparent);
-  color: var(--hl-gold-pale);
+  background-color: color-mix(in oklch, var(--hl-accent) 28%, transparent);
+  color: var(--hl-accent-pale);
   border-radius: 2px;
 }
 
 .search-result-file-match:hover {
-  background-color: color-mix(in oklch, var(--hl-gold) 8%, transparent);
+  background-color: color-mix(in oklch, var(--hl-accent) 8%, transparent);
 }
 
 /* The in-document find bar. */
@@ -1380,11 +1400,11 @@ button.mod-cta {
 }
 
 .cm-editor .cm-searchMatch {
-  background-color: color-mix(in oklch, var(--hl-gold) 20%, transparent);
+  background-color: color-mix(in oklch, var(--hl-accent) 20%, transparent);
 }
 
 .cm-editor .cm-searchMatch-selected {
-  background-color: color-mix(in oklch, var(--hl-gold) 42%, transparent);
+  background-color: color-mix(in oklch, var(--hl-accent) 42%, transparent);
 }
 
 
@@ -1405,12 +1425,12 @@ body {
 
 .theme-dark,
 .theme-light {
-  --tag-color: var(--hl-brass);
-  --tag-color-hover: var(--hl-gold-bright);
-  --tag-background: color-mix(in oklch, var(--hl-gold) 10%, transparent);
-  --tag-background-hover: color-mix(in oklch, var(--hl-gold) 18%, transparent);
-  --tag-border-color: color-mix(in oklch, var(--hl-gold) 28%, transparent);
-  --tag-border-color-hover: var(--hl-gold-deep);
+  --tag-color: var(--hl-accent-brass);
+  --tag-color-hover: var(--hl-accent-bright);
+  --tag-background: color-mix(in oklch, var(--hl-accent) 10%, transparent);
+  --tag-background-hover: color-mix(in oklch, var(--hl-accent) 18%, transparent);
+  --tag-border-color: color-mix(in oklch, var(--hl-accent) 28%, transparent);
+  --tag-border-color-hover: var(--hl-accent-deep);
 }
 
 a.tag {
@@ -1431,7 +1451,7 @@ a.tag {
 
 .metadata-property-key {
   font-family: var(--hl-font-display);
-  color: var(--hl-brass);
+  color: var(--hl-accent-brass);
 }
 
 /* Footnotes and the backlink pane, set smaller like end matter. */
@@ -1447,7 +1467,7 @@ a.tag {
 
 /* Embedded notes read as an inset plate, clearly not the host page. */
 .markdown-rendered .internal-embed.markdown-embed {
-  border-left: 2px solid var(--hl-gold-deep);
+  border-left: 2px solid var(--hl-accent-deep);
   background-color: color-mix(in oklch, var(--hl-oak) 40%, transparent);
   border-radius: 0 var(--radius-s) var(--radius-s) 0;
   padding: 0.2em 1em;
@@ -1463,19 +1483,19 @@ a.tag {
 .markdown-rendered mark {
   border-radius: 2px;
   padding: 0 0.12em;
-  color: var(--hl-gold-pale);
+  color: var(--hl-accent-pale);
 }
 
 /* The active line, lit faintly as by a candle at your elbow. */
 .theme-dark .markdown-source-view.mod-cm6 .cm-active.cm-line,
 .theme-light .markdown-source-view.mod-cm6 .cm-active.cm-line {
-  background-color: color-mix(in oklch, var(--hl-gold) 4%, transparent);
+  background-color: color-mix(in oklch, var(--hl-accent) 4%, transparent);
 }
 
 /* Selection across the app. */
 .theme-dark ::selection,
 .theme-light ::selection {
-  background-color: color-mix(in oklch, var(--hl-gold) 24%, transparent);
+  background-color: color-mix(in oklch, var(--hl-accent) 24%, transparent);
 }
 
 /* Reduce motion where the reader has asked for it. */
@@ -1496,84 +1516,85 @@ a.tag {
    without further work.
    ========================================================================== */
 
+/* Houses set their own variables rather than the palette's, because the
+   palette entries are also exposed as colour pickers in Style Settings, and
+   a picker's value would otherwise overwrite the house on every repaint.
+   Section 02 reads --hl-house-* where one is set and falls back to the
+   palette where none is, so the two never fight.
+
+   body is included in each selector so these outrank Style Settings'
+   own body.theme-dark.css-settings-manager rules. */
+
 /* --- Gryffindor: scarlet, lit by gold --------------------------------- */
 
-.theme-dark.hl-house-gryffindor {
-  --hl-gold:        #c2894f;
-  --hl-gold-bright: #dca768;
-  --hl-gold-pale:   #ebc890;
-  --hl-gold-deep:   #8f6034;
-  --hl-brass:       #a8703f;
-  --hl-burgundy:    #b4555a;
+body.theme-dark.hl-house-gryffindor {
+  --hl-house-gold:        #c2894f;
+  --hl-house-gold-bright: #dca768;
+  --hl-house-gold-pale:   #ebc890;
+  --hl-house-gold-deep:   #8f6034;
+  --hl-house-brass:       #a8703f;
 }
 
-.theme-light.hl-house-gryffindor {
-  --hl-gold:        #8c4a2a;
-  --hl-gold-bright: #76391d;
-  --hl-gold-pale:   #5f2d16;
-  --hl-gold-deep:   #b07a52;
-  --hl-brass:       #8a4f2e;
-  --hl-burgundy:    #8a2f35;
+body.theme-light.hl-house-gryffindor {
+  --hl-house-gold:        #8c4a2a;
+  --hl-house-gold-bright: #76391d;
+  --hl-house-gold-pale:   #5f2d16;
+  --hl-house-gold-deep:   #b07a52;
+  --hl-house-brass:       #8a4f2e;
 }
 
 /* --- Slytherin: emerald, chased with silver --------------------------- */
 
-.theme-dark.hl-house-slytherin {
-  --hl-gold:        #7fa184;
-  --hl-gold-bright: #9cbba0;
-  --hl-gold-pale:   #bcd3bf;
-  --hl-gold-deep:   #5c7a61;
-  --hl-brass:       #6f9175;
-  --hl-sage:        #5f7a63;
+body.theme-dark.hl-house-slytherin {
+  --hl-house-gold:        #7fa184;
+  --hl-house-gold-bright: #9cbba0;
+  --hl-house-gold-pale:   #bcd3bf;
+  --hl-house-gold-deep:   #5c7a61;
+  --hl-house-brass:       #6f9175;
 }
 
-.theme-light.hl-house-slytherin {
-  --hl-gold:        #3f6448;
-  --hl-gold-bright: #2f5038;
-  --hl-gold-pale:   #22402b;
-  --hl-gold-deep:   #71957a;
-  --hl-brass:       #456b4e;
-  --hl-sage:        #445e49;
+body.theme-light.hl-house-slytherin {
+  --hl-house-gold:        #3f6448;
+  --hl-house-gold-bright: #2f5038;
+  --hl-house-gold-pale:   #22402b;
+  --hl-house-gold-deep:   #71957a;
+  --hl-house-brass:       #456b4e;
 }
 
 /* --- Ravenclaw: midnight blue and bronze ------------------------------ */
 
-.theme-dark.hl-house-ravenclaw {
-  --hl-gold:        #8098b5;
-  --hl-gold-bright: #9db2cb;
-  --hl-gold-pale:   #bccbdd;
-  --hl-gold-deep:   #5c7187;
-  --hl-brass:       #70879f;
-  --hl-ink-blue:    #8ea6c2;
+body.theme-dark.hl-house-ravenclaw {
+  --hl-house-gold:        #8098b5;
+  --hl-house-gold-bright: #9db2cb;
+  --hl-house-gold-pale:   #bccbdd;
+  --hl-house-gold-deep:   #5c7187;
+  --hl-house-brass:       #70879f;
 }
 
-.theme-light.hl-house-ravenclaw {
-  --hl-gold:        #3d5775;
-  --hl-gold-bright: #2d4460;
-  --hl-gold-pale:   #22354d;
-  --hl-gold-deep:   #7389a5;
-  --hl-brass:       #46617f;
-  --hl-ink-blue:    #334b67;
+body.theme-light.hl-house-ravenclaw {
+  --hl-house-gold:        #3d5775;
+  --hl-house-gold-bright: #2d4460;
+  --hl-house-gold-pale:   #22354d;
+  --hl-house-gold-deep:   #7389a5;
+  --hl-house-brass:       #46617f;
 }
 
 /* --- Hufflepuff: amber on black --------------------------------------- */
 
-.theme-dark.hl-house-hufflepuff {
-  --hl-gold:        #c9a548;
-  --hl-gold-bright: #e0bd63;
-  --hl-gold-pale:   #efd48d;
-  --hl-gold-deep:   #957a33;
-  --hl-brass:       #ab8c3d;
-  --hl-bronze:      #a8762f;
+body.theme-dark.hl-house-hufflepuff {
+  --hl-house-gold:        #c9a548;
+  --hl-house-gold-bright: #e0bd63;
+  --hl-house-gold-pale:   #efd48d;
+  --hl-house-gold-deep:   #957a33;
+  --hl-house-brass:       #ab8c3d;
 }
 
-.theme-light.hl-house-hufflepuff {
-  --hl-gold:        #7a5c14;
-  --hl-gold-bright: #644b0e;
-  --hl-gold-pale:   #503c0a;
-  --hl-gold-deep:   #a6883f;
-  --hl-brass:       #6f5415;
-  --hl-bronze:      #7d5418;
+body.theme-light.hl-house-hufflepuff {
+  --hl-house-gold:        #7a5c14;
+  --hl-house-gold-bright: #644b0e;
+  --hl-house-gold-pale:   #503c0a;
+  --hl-house-gold-deep:   #a6883f;
+  --hl-house-brass:       #6f5415;
 }
 
 
@@ -1635,7 +1656,7 @@ a.tag {
   line-height: 0.82;
   padding: 0.08em 0.08em 0 0;
   margin-right: 0.04em;
-  color: var(--hl-gold);
+  color: var(--hl-accent);
   font-weight: var(--font-semibold);
 }
 
@@ -1655,7 +1676,7 @@ a.tag {
   width: 0.42em;
   height: 0.42em;
   transform: translateX(-50%) rotate(45deg);
-  background-color: var(--hl-gold);
+  background-color: var(--hl-accent);
   opacity: 0.55;
 }
 
@@ -1682,11 +1703,11 @@ a.tag {
   border-radius: 50%;
   background: radial-gradient(
     circle at 35% 32%,
-    var(--hl-gold-bright) 0%,
-    var(--hl-gold) 45%,
-    var(--hl-gold-deep) 100%
+    var(--hl-accent-bright) 0%,
+    var(--hl-accent) 45%,
+    var(--hl-accent-deep) 100%
   );
-  box-shadow: 0 0 0 1px color-mix(in oklch, var(--hl-gold-deep) 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--hl-accent-deep) 55%, transparent);
 }
 
 /* --- Paper grain -------------------------------------------------------- */
@@ -1723,15 +1744,15 @@ a.tag {
    than the default active line, which stays subtle. */
 
 .hl-candlelight .markdown-source-view.mod-cm6 .cm-active.cm-line {
-  background-color: color-mix(in oklch, var(--hl-gold) 11%, transparent);
-  box-shadow: 0 0 22px 0 color-mix(in oklch, var(--hl-gold) 9%, transparent);
+  background-color: color-mix(in oklch, var(--hl-accent) 11%, transparent);
+  box-shadow: 0 0 22px 0 color-mix(in oklch, var(--hl-accent) 9%, transparent);
 }
 
 /* --- Gilded scrollbars --------------------------------------------------- */
 
 .hl-gilded-scrollbars {
-  --scrollbar-thumb-bg: color-mix(in oklch, var(--hl-gold) 42%, transparent);
-  --scrollbar-active-thumb-bg: var(--hl-gold);
+  --scrollbar-thumb-bg: color-mix(in oklch, var(--hl-accent) 42%, transparent);
+  --scrollbar-active-thumb-bg: var(--hl-accent);
 }
 
 /* --- Typography toggles -------------------------------------------------- */
@@ -1773,8 +1794,8 @@ body:not(.hl-small-caps) .setting-item-heading .setting-item-name {
 
 .markdown-rendered .dataview.table-view-table > thead > tr > th {
   font-family: var(--hl-font-display);
-  color: var(--hl-gold);
-  border-bottom: 2px solid var(--hl-gold-deep);
+  color: var(--hl-accent);
+  border-bottom: 2px solid var(--hl-accent-deep);
 }
 
 .markdown-rendered .dataview.table-view-table > tbody > tr:nth-child(even) {
@@ -1782,19 +1803,19 @@ body:not(.hl-small-caps) .setting-item-heading .setting-item-name {
 }
 
 .markdown-rendered .dataview.task-list-item-checkbox {
-  accent-color: var(--hl-gold);
+  accent-color: var(--hl-accent);
 }
 
 /* Inline fields and their keys, as a pencilled annotation. */
 .markdown-rendered .dataview.inline-field-key {
-  color: var(--hl-brass);
+  color: var(--hl-accent-brass);
   font-family: var(--hl-font-display);
   background-color: transparent;
 }
 
 .markdown-rendered .dataview.inline-field-value {
   color: var(--text-normal);
-  background-color: color-mix(in oklch, var(--hl-gold) 8%, transparent);
+  background-color: color-mix(in oklch, var(--hl-accent) 8%, transparent);
   border-radius: var(--radius-s);
   padding: 0 0.3em;
 }
@@ -1810,7 +1831,7 @@ body:not(.hl-small-caps) .setting-item-heading .setting-item-name {
 /* --- Tasks --------------------------------------------------------------- */
 
 .markdown-rendered .tasks-backlink {
-  color: var(--hl-brass);
+  color: var(--hl-accent-brass);
   font-size: var(--font-smaller);
 }
 
@@ -1860,7 +1881,7 @@ body:not(.hl-small-caps) .setting-item-heading .setting-item-name {
 
 .kanban-plugin__lane-title {
   font-family: var(--hl-font-display);
-  color: var(--hl-gold);
+  color: var(--hl-accent);
 }
 
 .kanban-plugin__item {
@@ -1870,7 +1891,7 @@ body:not(.hl-small-caps) .setting-item-heading .setting-item-name {
 }
 
 .kanban-plugin__item:hover {
-  border-color: var(--hl-gold-deep);
+  border-color: var(--hl-accent-deep);
 }
 
 .kanban-plugin__item-title-wrapper {
@@ -1883,12 +1904,12 @@ body:not(.hl-small-caps) .setting-item-heading .setting-item-name {
   --color-background-heading: transparent;
   --color-background-day: transparent;
   --color-background-weeknum: transparent;
-  --color-dot: var(--hl-gold);
-  --color-arrow: var(--hl-brass);
-  --color-text-title: var(--hl-gold);
-  --color-text-heading: var(--hl-brass);
+  --color-dot: var(--hl-accent);
+  --color-arrow: var(--hl-accent-brass);
+  --color-text-title: var(--hl-accent);
+  --color-text-heading: var(--hl-accent-brass);
   --color-text-day: var(--text-normal);
-  --color-text-today: var(--hl-gold-bright);
+  --color-text-today: var(--hl-accent-bright);
   --color-text-weeknum: var(--text-faint);
 }
 
@@ -1898,7 +1919,7 @@ body:not(.hl-small-caps) .setting-item-heading .setting-item-name {
 
 .workspace-leaf-content[data-type="calendar"] .day.active,
 .workspace-leaf-content[data-type="calendar"] .day:hover {
-  background-color: color-mix(in oklch, var(--hl-gold) 16%, transparent);
+  background-color: color-mix(in oklch, var(--hl-accent) 16%, transparent);
 }
 
 /* --- Excalidraw ------------------------------------------------------------ */
@@ -1918,7 +1939,7 @@ body:not(.hl-small-caps) .setting-item-heading .setting-item-name {
 }
 
 .excalidraw .ToolIcon__icon:hover {
-  color: var(--hl-gold);
+  color: var(--hl-accent);
 }
 
 /* --- Admonition (legacy callouts) ------------------------------------------ */
@@ -2120,4 +2141,69 @@ body:not(.hl-small-caps) .setting-item-heading .setting-item-name {
     color: #5a5a5a;
     word-break: break-all;
   }
+}
+
+
+/* ==========================================================================
+   27. INTERFACE LEGIBILITY
+   A book face is cut for text at reading size and turns spindly at the small
+   sizes an interface uses. Obsidian's defaults assume a sans-serif, whose
+   strokes hold up at 12 and 13px where a serif's do not.
+
+   So the interface runs a step larger and a shade heavier than the defaults,
+   and interface text takes the full ink rather than a dimmed tone. The look
+   is unchanged; it is simply legible at the sizes it is actually set in.
+   ========================================================================== */
+
+/* Obsidian's own sizes are kept. Weight, not size, is what a serif needs at
+   these dimensions, and a larger interface costs room on every screen. */
+
+/* For those who want the extra size as well. */
+body.hl-ui-larger {
+  --font-ui-smaller: 13px;
+  --font-ui-small:   14px;
+  --font-ui-medium:  16px;
+  --font-ui-large:   21px;
+}
+
+/* Settings, where descriptions are long and set small. */
+.setting-item-description,
+.setting-item-name,
+.modal .setting-item-description {
+  color: var(--text-normal);
+}
+
+.setting-item-description {
+  /* Secondary, but not faint: this is where a thin serif fails worst. */
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Menus, tooltips and the status bar. */
+.menu-item-title,
+.tooltip,
+.status-bar-item {
+  font-weight: var(--font-medium);
+}
+
+/* The file explorer's folder rows carry a little more weight than files, so
+   the tree reads as a hierarchy rather than a list. */
+.nav-folder-title-content {
+  font-weight: var(--font-semibold);
+}
+
+/* Tab titles and view headers: small, and easily lost. */
+.workspace-tab-header-inner-title,
+.view-header-title {
+  font-weight: var(--font-medium);
+}
+
+/* Synthetic emboldening where a face offers no real medium cut. Kept to the
+   interface: it is a crutch, and has no business in the note text. */
+.nav-file-title-content,
+.nav-folder-title-content,
+.workspace-tab-header-inner-title,
+.menu-item-title {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
