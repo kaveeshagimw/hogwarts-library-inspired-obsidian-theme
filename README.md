@@ -142,6 +142,10 @@ If you are working on this theme, [docs/maintenance.md](./docs/maintenance.md)
 covers the whole workflow: git setup, making changes, cutting a release,
 publishing to the community directory, and what to do when something breaks.
 
+## Support
+
+Hogwarts Library is free and always will be. If it has made your vault a nicer place to think, you can [buy me a coffee](https://buymeacoffee.com/kaveeshaonobsidian). It helps me keep this theme working as Obsidian changes, and make the next one.
+
 ## Licence
 
 [MIT](./LICENSE). Not affiliated with, endorsed by, or connected to Warner Bros., J. K. Rowling, or the Harry Potter rights holders. The name describes the mood; no trademarked assets, logos, crests or artwork are included.

@@ -282,9 +282,19 @@ settings:
   -
     id: hl-star-chart
     title: Star chart graph
-    description: "Lays a faint night sky behind the graph view, so the nodes read as a constellation. Drawn in the stylesheet, so nothing is downloaded."
+    description: "Lays a faint night sky and two orrery rings behind the graph view, so the nodes read as a constellation. Drawn in the stylesheet, so nothing is downloaded."
     type: class-toggle
     default: false
+
+  -
+    id: hl-graph-threads
+    title: Graph threads
+    description: "How strongly the gold links between notes show in the graph."
+    type: variable-number-slider
+    default: 0.42
+    min: 0.1
+    max: 1
+    step: 0.05
 
   -
     id: hl-colour
@@ -1381,35 +1391,89 @@ button.mod-cta {
 
 /* ==========================================================================
    16. GRAPH VIEW
-   Gold nodes on a dark ground, joined by faint brass threads: a
-   constellation chart rather than a network diagram.
+   A constellation chart in gold: notes as gilt points joined by threads of
+   gold leaf, lit from the centre as if by a candle on the map table. With
+   the Star chart switch on, a night sky and two orrery rings lie beneath.
 
-   The graph itself is drawn on a canvas by the renderer, so node shape and
-   stroke are out of CSS's reach; the eight variables below are the whole of
-   what Obsidian exposes. Everything after them dresses the furniture around
-   the canvas — the ground it sits on, the controls panel, the search field
-   and the colour-group rows — which is ordinary DOM.
+   The graph is drawn on a transparent canvas, so everything painted on
+   .view-content shows through behind it. Obsidian reads each graph colour,
+   with its opacity, from hidden .graph-view.color-* elements: the --graph-*
+   variables cover the main ones, and the rules after them set the hover
+   highlights, the ring round the focused note and the arrows, which have no
+   variables. Everything after that dresses the furniture around the canvas
+   (the ground, the controls panel, the colour-group rows), which is
+   ordinary DOM.
    ========================================================================== */
+
+body {
+  --hl-graph-threads: 0.42;
+}
 
 .theme-dark,
 .theme-light {
   --graph-text:            var(--hl-parchment-dim);
-  --graph-line:            color-mix(in oklch, var(--hl-accent) 22%, transparent);
+  --graph-line:            var(--hl-accent);
   --graph-node:            var(--hl-accent);
   --graph-node-focused:    var(--hl-accent-pale);
-  --graph-node-unresolved: color-mix(in oklch, var(--hl-parchment-faint) 55%, transparent);
+  --graph-node-unresolved: var(--hl-parchment-faint);
   --graph-node-tag:        var(--hl-sage-light);
   --graph-node-attachment: var(--hl-bronze);
 
   --graph-controls-width: 17em;
 }
 
-/* The ground. A plain dark field, so the gold reads as light on it. */
-.theme-dark .workspace-leaf-content[data-type="graph"] .view-content,
-.theme-dark .workspace-leaf-content[data-type="localgraph"] .view-content,
-.theme-light .workspace-leaf-content[data-type="graph"] .view-content,
-.theme-light .workspace-leaf-content[data-type="localgraph"] .view-content {
+.theme-dark {
+  --hl-graph-vignette: color-mix(in oklch, var(--hl-shadow) 60%, transparent);
+  --hl-star-field: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='%23f2e6c8'><circle cx='24' cy='38' r='1'/><circle cx='131' cy='17' r='0.7'/><circle cx='198' cy='74' r='1.1'/><circle cx='61' cy='112' r='0.8'/><circle cx='156' cy='143' r='0.9'/><circle cx='18' cy='181' r='0.7'/><circle cx='99' cy='205' r='1'/><circle cx='176' cy='196' r='0.7'/><circle cx='88' cy='63' r='0.6'/><circle cx='210' cy='129' r='0.8'/><circle cx='45' cy='225' r='0.6'/><circle cx='228' cy='32' r='0.9'/></g></svg>");
+}
+
+.theme-light {
+  --hl-graph-vignette: color-mix(in oklch, var(--hl-shadow) 14%, transparent);
+  --hl-star-field: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='%237d6230'><circle cx='24' cy='38' r='0.8'/><circle cx='131' cy='17' r='0.6'/><circle cx='198' cy='74' r='0.9'/><circle cx='61' cy='112' r='0.6'/><circle cx='156' cy='143' r='0.7'/><circle cx='99' cy='205' r='0.8'/><circle cx='210' cy='129' r='0.6'/><circle cx='228' cy='32' r='0.7'/></g></svg>");
+}
+
+/* Gold threads; how strongly they show is a Style Settings slider. */
+.graph-view.color-line {
+  opacity: var(--hl-graph-threads);
+}
+
+.graph-view.color-arrow {
+  color: var(--hl-accent-brass);
+  opacity: 0.75;
+}
+
+/* Hovering a note gilds it, its threads and its neighbours. */
+.graph-view.color-circle,
+.graph-view.color-fill-highlight,
+.graph-view.color-line-highlight {
+  color: var(--hl-accent-bright);
+}
+
+/* The ground: the map table, a pool of candlelight in the middle and the
+   edges falling away into shadow. */
+.workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content {
   background-color: var(--hl-midnight);
+  background-image:
+    radial-gradient(ellipse 55% 50% at 50% 50%, color-mix(in oklch, var(--hl-accent) 8%, transparent), transparent 72%),
+    radial-gradient(ellipse at center, transparent 48%, var(--hl-graph-vignette) 100%);
+}
+
+/* The star chart: specks of sky and two thin orrery rings, all beneath the
+   canvas, so the nodes stay crisp on top of them. */
+.hl-star-chart .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content,
+.hl-illuminated .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content {
+  background-image:
+    radial-gradient(ellipse 55% 50% at 50% 50%, color-mix(in oklch, var(--hl-accent) 8%, transparent), transparent 72%),
+    radial-gradient(circle closest-side at center,
+      transparent 0 calc(58% - 1px),
+      color-mix(in oklch, var(--hl-accent) 16%, transparent) calc(58% - 1px) 58%,
+      transparent 58% calc(92% - 1px),
+      color-mix(in oklch, var(--hl-accent) 12%, transparent) calc(92% - 1px) 92%,
+      transparent 92%),
+    radial-gradient(ellipse at center, transparent 48%, var(--hl-graph-vignette) 100%),
+    var(--hl-star-field);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 240px 240px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
 
 /* --- The controls panel, as a brass instrument ---------------------------- */
@@ -2592,64 +2656,6 @@ body.hl-ui-larger {
   display: none;
 }
 
-/* The star chart costs a full-screen repaint on every pan; not on a phone. */
-.is-mobile.hl-star-chart .workspace-leaf-content[data-type="graph"] .view-content::after,
-.is-mobile.hl-star-chart .workspace-leaf-content[data-type="localgraph"] .view-content::after,
-.is-mobile .hl-illuminated .workspace-leaf-content[data-type="graph"] .view-content::after,
-.is-mobile .hl-illuminated .workspace-leaf-content[data-type="localgraph"] .view-content::after {
-  display: none;
-}
-
-/* --- The graph as a star chart ------------------------------------------- */
-
-/* Lays a faint night sky over the graph: a vignette darkening to the edges
-   and a scatter of specks, so the nodes read as a constellation. Drawn
-   here, not downloaded.
-
-   It has to sit ABOVE the canvas. The renderer paints an opaque background
-   across the whole area, so anything behind it is simply not visible. Being
-   on top, it is kept faint and takes no pointer events, so every drag, zoom
-   and hover still reaches the canvas beneath it.
-
-   The overlay is attached to .view-content rather than the canvas, because
-   the canvas is replaced whenever the graph is rebuilt. .graph-controls is
-   positioned absolutely by Obsidian and is a sibling of the canvas, so it
-   is lifted above the sky below rather than fogged by it. */
-.hl-star-chart .workspace-leaf-content[data-type="graph"] .view-content,
-.hl-illuminated .workspace-leaf-content[data-type="graph"] .view-content,
-.hl-star-chart .workspace-leaf-content[data-type="localgraph"] .view-content,
-.hl-illuminated .workspace-leaf-content[data-type="localgraph"] .view-content {
-  position: relative;
-  isolation: isolate;
-}
-
-.hl-star-chart .workspace-leaf-content[data-type="graph"] .view-content::after,
-.hl-illuminated .workspace-leaf-content[data-type="graph"] .view-content::after,
-.hl-star-chart .workspace-leaf-content[data-type="localgraph"] .view-content::after,
-.hl-illuminated .workspace-leaf-content[data-type="localgraph"] .view-content::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(ellipse at 50% 50%,
-      transparent 40%,
-      color-mix(in oklch, var(--hl-shadow) 55%, transparent) 100%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='%23f2e6c8'><circle cx='24' cy='38' r='1'/><circle cx='131' cy='17' r='0.7'/><circle cx='198' cy='74' r='1.1'/><circle cx='61' cy='112' r='0.8'/><circle cx='156' cy='143' r='0.9'/><circle cx='18' cy='181' r='0.7'/><circle cx='99' cy='205' r='1'/><circle cx='176' cy='196' r='0.7'/><circle cx='88' cy='63' r='0.6'/><circle cx='210' cy='129' r='0.8'/><circle cx='45' cy='225' r='0.6'/><circle cx='228' cy='32' r='0.9'/></g></svg>");
-  background-size: 100% 100%, 240px 240px;
-  background-repeat: no-repeat, repeat;
-  opacity: 0.6;
-}
-
-/* Obsidian positions the controls absolutely inside .view-content, so they
-   share a stacking context with the sky; lift them clear of it. */
-.hl-star-chart .graph-controls,
-.hl-illuminated .graph-controls {
-  z-index: 2;
-}
-
-
 @media print {
   .hl-callout-corners .callout::before,
   .hl-illuminated .callout::before,
@@ -2666,9 +2672,7 @@ body.hl-ui-larger {
   .hl-gilt-tables .markdown-rendered table::before,
   .hl-illuminated .markdown-rendered table::before,
   .hl-gilt-tables .markdown-rendered table::after,
-  .hl-illuminated .markdown-rendered table::after,
-  .hl-star-chart .workspace-leaf-content[data-type="graph"] .view-content::after,
-  .hl-illuminated .workspace-leaf-content[data-type="graph"] .view-content::after {
+  .hl-illuminated .markdown-rendered table::after {
     display: none;
   }
 

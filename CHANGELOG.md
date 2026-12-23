@@ -6,6 +6,30 @@ All notable changes to this theme are documented here. The format follows
 
 ## [Unreleased]
 
+### Planned
+
+- Optional bundled fonts
+- More community plugins
+
+## [1.5.0] - 2026-12-23
+
+### Added
+
+- A **gold graph**: links drawn as gold threads, with a Style Settings
+  slider for how strongly they show; hovering a note gilds it, its links and
+  its neighbours, and the focused note is ringed in gold. The ground is lit
+  by candlelight from the centre.
+- A **Buy Me a Coffee** link, in the README and as the manifest's
+  `fundingUrl`.
+
+### Changed
+
+- **Star chart graph** now lies beneath the graph instead of over it, so the
+  nodes stay crisp, and adds two faint orrery rings. The graph canvas is
+  transparent, so an overlay was never needed.
+
+## [1.4.0] - 2026-12-23
+
 ### Added
 
 - A dressed **graph view**: the controls panel now reads as a brass
@@ -16,11 +40,6 @@ All notable changes to this theme are documented here. The format follows
   Off by default, and included in **Illuminated**. Drawn in the stylesheet,
   so nothing is downloaded; it takes no pointer events, so panning, zooming
   and hovering are unaffected. Dropped on a phone and when printing.
-
-### Planned
-
-- Optional bundled fonts
-- More community plugins
 
 ## [1.3.1] - 2026-12-22
 
