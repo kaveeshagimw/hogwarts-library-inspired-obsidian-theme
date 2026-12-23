@@ -2,6 +2,10 @@
 
 A dark, old-world look for [Obsidian](https://obsidian.md) — dark oak, aged parchment, antique gold and candlelight. It is built to feel like the private notebook of a Hogwarts professor rather than a fan poster: the magic is in the materials, not in the mascots.
 
+Hogwarts Library is free and always will be. If it has made your vault a nicer place to think, you can [buy me a coffee](https://buymeacoffee.com/kaveeshaonobsidian). It helps me keep this theme working as Obsidian changes, and make the next one.
+
+<a href="https://www.buymeacoffee.com/kaveeshaonobsidian"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
+
 ![Hogwarts Library](./images/gallery-reading.png)
 
 ![Hogwarts Library in light mode](./images/gallery-light-reading.png)
@@ -149,10 +153,6 @@ Issues and pull requests are welcome — especially screenshots of the theme mis
 If you are working on this theme, [docs/maintenance.md](./docs/maintenance.md)
 covers the whole workflow: git setup, making changes, cutting a release,
 publishing to the community directory, and what to do when something breaks.
-
-## Support
-
-Hogwarts Library is free and always will be. If it has made your vault a nicer place to think, you can [buy me a coffee](https://buymeacoffee.com/kaveeshaonobsidian). It helps me keep this theme working as Obsidian changes, and make the next one.
 
 ## Licence
 
