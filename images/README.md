@@ -6,6 +6,8 @@
 | `gallery-reading.png` | Full-size capture: headings, blockquote, prose, links. |
 | `gallery-callouts.png` | Full-size capture: callout kinds and a table. |
 | `gallery-code.png` | Full-size capture: checklists, a code block, heading levels. |
+| `gallery-graph.png` | Full-size capture: graph view, gold threads over the star chart. |
+| `gallery-light-graph.png` | Full-size capture: graph view in light mode. |
 
 The gallery images are linked from the README. Only `screenshot.png` has a size
 requirement.

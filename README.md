@@ -25,6 +25,14 @@ A dark, old-world look for [Obsidian](https://obsidian.md) — dark oak, aged pa
 
 ![Code and checklists in light mode](./images/gallery-light-code.png)
 
+**Graph view: gold threads over the star chart**
+
+![Graph view: gold threads over the star chart](./images/gallery-graph.png)
+
+**Light — graph view**
+
+![Graph view in light mode](./images/gallery-light-graph.png)
+
 </details>
 
 ## What it looks like
